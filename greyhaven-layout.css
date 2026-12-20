@@ -1,0 +1,40 @@
+/* Shared responsive mastheads for Gazette pages. */
+header.top, header.mast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  height: auto;
+  min-height: 100px;
+  padding: 18px max(calc((100% - 1120px)/2), 20px);
+  position: static;
+}
+header.top .brand, header.mast .brand {
+  min-width: 0;
+  font-size: clamp(27px, 4.4vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+header.top .right, header.mast .controls, header.mast .actions {
+  position: static;
+  transform: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+header.top .fullbrand { display: inline; }
+header.top .shortbrand { display: none; }
+@media (max-width: 760px) {
+  header.top .date { display: none; }
+  header.top, header.mast { min-height: 0; padding: 16px; }
+  header.top .brand, header.mast .brand { font-size: clamp(24px, 5vw, 36px); }
+  header.top .menu, header.mast .menu { width: 40px; height: 40px; }
+}
+@media (max-width: 420px) {
+  header.top .fullbrand { display: none; }
+  header.top .shortbrand { display: inline; }
+}
+.cctv-caption { margin: 0; padding: 8px 12px; background: #eef0f2; color: #485463; font: 11px/1.5 Arial,sans-serif; }

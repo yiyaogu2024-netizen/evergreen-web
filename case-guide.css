@@ -1,0 +1,29 @@
+.feed .post.clue-post{border:2px solid #b99a54;box-shadow:0 0 0 5px #c9ac6350,0 8px 22px #5b6f4930;animation:clue-post-glow 2.3s ease-in-out 3}
+.feed .post.clue-post-open{box-shadow:0 0 0 7px #d8b95885,0 10px 25px #5b6f4938}
+@keyframes clue-post-glow{0%,100%{box-shadow:0 0 0 5px #c9ac6350,0 8px 22px #5b6f4930}50%{box-shadow:0 0 0 9px #ddb95e9c,0 8px 24px #5b6f4940}}
+@media(prefers-reduced-motion:reduce){.feed .post.clue-post{animation:none}}
+.case-record,.case-reading-label,.case-progress,.case-hints{font-family:Arial,"Microsoft YaHei",sans-serif}
+.case-record{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 3px;font-size:12px;line-height:1.5;letter-spacing:normal}
+.case-record button,.case-hints button,.case-progress button{font:inherit;cursor:pointer;border:1px solid #9aad9d;background:#fff;color:#315541;border-radius:5px;padding:6px 10px}
+.case-record button:hover,.case-hints button:hover,.case-progress button:hover{background:#e6f0e7}
+.case-record button:focus-visible,.case-hints button:focus-visible,.case-progress button:focus-visible{outline:2px solid #44785a;outline-offset:2px}
+.case-badge,.case-reading-label{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #b6c7ba;border-radius:4px;background:#edf4ed;color:#315541;font-size:12px;line-height:1.4;letter-spacing:normal;font-weight:600}
+.case-reading-label{margin:12px 0;background:#f4f2e9;border-color:#d8d2bd;color:#625a42}
+.case-reading-label.extension{background:#f2f3f2;border-color:#d4d9d5;color:#525c54}
+.case-progress,.case-hints{border:1px solid #ccd8cf;border-radius:8px;background:#f7faf6;color:#26382b;padding:16px;margin:18px 0;font-size:14px;line-height:1.55}
+.case-progress h2,.case-hints h2{font:600 20px Georgia,"Microsoft YaHei",serif;margin:0 0 8px}
+.case-progress p,.case-hints p{margin:6px 0}
+.case-progress ul{padding:0;margin:10px 0;list-style:none;display:grid;gap:6px}
+.case-progress li{display:flex;gap:8px;align-items:baseline}
+.case-progress .done{color:#29603d}
+.case-progress .pending{color:#59675d}
+.case-progress .case-meter{height:7px;background:#dce6dc;border-radius:8px;overflow:hidden;margin:10px 0}
+.case-progress .case-meter span{display:block;height:100%;background:#527b59}
+.case-hints details{margin:9px 0;border-top:1px solid #d5dfd5;padding-top:8px}
+.case-hints summary{cursor:pointer;font-weight:600}
+.case-hints .hint-level{padding:8px 10px;border-left:2px solid #9aac9a;margin:9px 0;background:#fff}
+.case-hints [hidden]{display:none!important}
+.case-boundary,.case-evidence-boundary{padding:10px 12px;background:#f1f5ee;border-left:3px solid #819a83;color:#405346;line-height:1.55}
+.field-required{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px;font-size:13px;color:#405346}
+body:not(.bilingual) .case-zh,body.bilingual .case-en{display:none!important}
+body:not(.bilingual) .case-en,body.bilingual .case-zh{display:inline}

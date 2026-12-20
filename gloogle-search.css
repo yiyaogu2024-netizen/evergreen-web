@@ -1,0 +1,13 @@
+.result{border-bottom:1px solid #edf0ed;padding-bottom:16px;margin-bottom:19px}
+.result .result-link{color:#1957a6;font-size:20px;line-height:1.35}
+.result .result-link:hover{text-decoration:underline}
+.search-suggestions{display:flex;gap:8px;flex-wrap:wrap}
+.search-suggestions button{border:1px solid #d3dfd5;background:#eff4f0;color:#365842;border-radius:18px;padding:7px 12px;cursor:pointer}
+.search-suggestions button:focus-visible,.result a:focus-visible{outline:2px solid #56836b;outline-offset:3px}
+.suggestions{padding:0 15px}
+@media(max-width:600px){
+  .resultsbar{gap:10px;flex-wrap:wrap;padding:10px 14px}
+  .resultsbar .searchrow{width:100%;order:3}
+  .resultsbar .lang{margin-left:auto}
+  .results{margin-top:22px}
+}

@@ -1,0 +1,7 @@
+/* Small weather symbols for the Gazette seven-day visibility panel. */
+.weather-list>div{grid-template-columns:minmax(0,1fr) max-content 48px;gap:6px}
+.weather-list b.weather-condition{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:600}
+.weather-icon{display:block;width:20px;height:20px;flex:0 0 20px;color:#607e88}
+.weather-condition.dense .weather-icon{color:#3f6573}
+.weather-condition.light .weather-icon{color:#80989d}
+@media(max-width:420px){.weather-list b.weather-condition{gap:3px}.weather-icon{width:18px;height:18px;flex-basis:18px}}

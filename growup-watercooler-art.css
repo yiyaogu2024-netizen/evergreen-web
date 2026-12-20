@@ -1,0 +1,7 @@
+/* Watercooler header illustration. Keep the other boards unchanged. */
+.intro{overflow:hidden;isolation:isolate;min-height:220px;padding-right:40%}
+.intro:before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:auto;width:39%;height:auto;border:0;border-radius:0;box-shadow:none;opacity:.96;background:#11100f url("assets/growup-watercooler-illustration.jpg") center center / contain no-repeat}
+.intro:after{opacity:.16}
+.intro > *{position:relative;z-index:1}
+.intro h1,.intro p{max-width:100%}
+@media(max-width:500px){.intro{min-height:210px;padding-right:20px}.intro:before{width:100%;opacity:.18;background-position:right center}.intro:after{opacity:.1}}

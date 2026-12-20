@@ -1,0 +1,10 @@
+/* Matching right-side artwork for the three GrowUp board headers. */
+.intro.board-illustrated{overflow:hidden;isolation:isolate;min-height:220px;padding-right:40%}
+.intro.board-illustrated:before{content:"";position:absolute;z-index:-1;top:0;right:0;bottom:0;left:auto;width:39%;height:auto;border:0;border-radius:0;box-shadow:none;opacity:.96;background-color:#11100f;background-position:center;background-size:contain;background-repeat:no-repeat}
+.intro.board-illustrated:after{opacity:.16}
+.intro.board-illustrated > *{position:relative;z-index:1}
+.intro.board-illustrated h1,.intro.board-illustrated p{max-width:100%}
+.intro.art-weird:before{background-image:url("assets/growup-board-weird-art.jpg")}
+.intro.art-topics:before{background-image:url("assets/growup-board-topics-art.jpg")}
+.intro.art-creative:before{background-image:url("assets/growup-board-creative-art.jpg")}
+@media(max-width:500px){.intro.board-illustrated{min-height:210px;padding-right:20px}.intro.board-illustrated:before{width:100%;opacity:.18;background-position:right center}.intro.board-illustrated:after{opacity:.1}}

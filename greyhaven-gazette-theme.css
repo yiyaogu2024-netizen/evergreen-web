@@ -1,0 +1,56 @@
+/* Shared Gazette typography and colour. Preserve each page's layout. */
+:root{--gh-header:#344a55;--gh-nav:#425b65;--gh-text:#26343b;--gh-muted:#65747a;--gh-accent:#bb7059;--gh-warm:#d9af6a;--gh-paper:#fcfaf6}
+body{background:var(--gh-paper);color:var(--gh-text);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.top{background:var(--gh-header);color:#f7f4ed}
+.brand{color:#f7f4ed;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:700;letter-spacing:-.05em}
+.right .date{color:#d1dcdb;font-family:"Segoe UI",Arial,sans-serif}
+.lang{color:#f7f4ed;border-color:#a3b7b9;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.primary-nav{background:var(--gh-header);border-bottom-color:#718891}
+.primary-nav a{color:#f4f2ec;border-right-color:#627983;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:600}
+.primary-nav a:first-child{border-bottom-color:var(--gh-warm)}
+.topic-nav{background:var(--gh-nav);color:#eff2ef;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.wrap{background:var(--gh-paper)}
+.welcome h1,.herotext h2,.card h3,.sidepanel h3,.feature-card h2,.shortcut-panel h3{color:var(--gh-text);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;letter-spacing:-.035em}
+.welcome p,.herotext p,.summary,.card p,.feature-card p,.history-copy{color:var(--gh-muted)}
+.sectionlabel{color:#415965;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:700;letter-spacing:.04em;border-bottom-color:#bac8c9}
+.sectionlabel:after{background:#cbd5d4}
+.herotext .category,.feature-tag{color:var(--gh-accent);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:700;letter-spacing:.04em}
+.hero{border-bottom-color:#c9d1d0}
+.search{background:#fffefa;border-color:#bdc9c8}
+.search button{background:var(--gh-warm);color:#26343b}
+.comments,.community-reply{background:#f3f2ee}
+.card{border-top-color:#bdc9c8}
+.card h3 a:hover{text-decoration-color:var(--gh-accent)}
+.sidepanel{border-top-color:#526973}
+.quicklinks a{background:#f0f2f1;color:#3d626b}
+.quicklinks a:hover{background:#e7edeb}
+.shortcut-panel{border-top-color:#526973;background:#f1f3f1}
+.shortcut-panel h3{color:var(--gh-text)}
+.weather-panel{background:#f6f7f4}
+.weather-list b,.history-event b{color:#47616a}
+.weather-alert,.notice{background:#f5efe4;border-left-color:var(--gh-warm);color:#695e4c}
+.church{background:#f2efe8;border-color:#d7d1c5}
+.church h3{color:#4d534f}
+.feature-card{border-top-color:#aebbbd;border-bottom-color:#d8dfde}
+.feature-card .byline,.history-credit,.meta{color:#78878a}
+.history-timeline{border-left-color:#ced8d8}
+.history-event:before{background:#69858b}
+.footer{border-top-color:#cbd5d4;color:#78878a}
+/* Section and report pages use .mast/.nav rather than the front page's .top. */
+.mast{background:var(--gh-header);color:#f7f4ed}
+.mast .brand{color:#f7f4ed;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:700;letter-spacing:-.05em}
+.mast .lang,.mast .btn{color:#f7f4ed;border-color:#a3b7b9;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.mast .home{background:var(--gh-warm);color:var(--gh-text);border-color:var(--gh-warm);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:700}
+.nav{background:var(--gh-nav);color:#eff2ef;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.nav a{color:#f4f2ec;border-right-color:#627983;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:600}
+.nav a.active{border-bottom-color:var(--gh-warm)}
+.back,.side a{color:#476b73}
+.tag,.category{color:var(--gh-accent);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;font-weight:700}
+.title,.headline{color:var(--gh-text);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif;letter-spacing:-.035em}
+.article,.story{color:#34454a;font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.byline,.caption{color:#78878a}
+.side{border-top-color:#526973;color:var(--gh-muted)}
+.side h2,.comments h3,.quote{color:var(--gh-text);font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+.quote{border-color:#d2b78c}
+.local-weather .card,.grid .card{border-color:#cbd5d4}
+.local-weather .card h3,.grid .card h3{font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif}

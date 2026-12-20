@@ -1,0 +1,3 @@
+.forum-photo{margin:16px 0 18px;border:1px solid #bdb2a3;background:#eee8dd}
+.forum-photo img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+.forum-photo figcaption{padding:8px 11px;color:#665d52;font:11px/1.45 "Courier New",monospace;letter-spacing:.02em}

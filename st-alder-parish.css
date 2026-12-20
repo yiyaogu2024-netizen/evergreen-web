@@ -1,0 +1,15 @@
+.parish-heading{padding:clamp(22px,4vw,46px);background:#fff;border:1px solid var(--line);margin-bottom:24px}
+.parish-heading h1,.parish-reading h1{font:700 clamp(34px,5vw,58px)/1.12 Georgia,'Times New Roman',serif;color:var(--sage-dark);margin:10px 0 14px;overflow-wrap:anywhere}
+.parish-heading p,.parish-reading .lead{font:18px/1.7 Georgia,'Times New Roman',serif;color:#53615a;max-width:760px;margin:0}
+.parish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+.parish-card{background:#fff;border:1px solid var(--line);min-width:0}
+.parish-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.parish-card>div{padding:20px}
+.parish-card h2,.parish-reading h2,.parish-shortcuts h2{font:26px/1.25 Georgia,'Times New Roman',serif;color:var(--sage-dark);margin:10px 0}
+.parish-card p,.parish-reading p{font:16px/1.75 Georgia,'Times New Roman',serif;color:#47554d}
+.parish-card a,.parish-reading a,.parish-shortcuts a{color:#45634f}
+.parish-reading{max-width:850px;margin:20px auto;background:#fff;border:1px solid var(--line);padding:clamp(20px,4vw,42px)}
+.parish-reading figure{margin:22px 0}.parish-reading img,.parish-wide{display:block;width:100%;height:auto}
+.parish-reading .notice{margin:20px 0}.document{padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.parish-shortcuts{background:#fff;border:1px solid var(--line);padding:20px;margin:28px 0}
+@media(max-width:640px){.parish-grid{grid-template-columns:1fr}}

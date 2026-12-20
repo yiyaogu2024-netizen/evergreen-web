@@ -1,0 +1,19 @@
+/* Dark board directory cards on the GrowUp home page. */
+.board-directory .board-link{position:relative;isolation:isolate;overflow:hidden;min-height:122px;background:#686159;border:1px solid #9b9186;box-shadow:3px 3px 0 #cbc4b9;color:#fffaf2;padding:16px 14px;transition:background .18s,border-color .18s,transform .18s}
+.board-directory .board-link:hover,.board-directory .board-link:focus-visible{background:#766e64;border-color:#bda372;transform:translate(-1px,-1px)}
+.board-directory .board-link b,.board-directory .board-link b span{color:#fffaf2}
+.board-directory .board-link b{position:relative;z-index:1;min-height:0;max-width:55%;font-weight:700;line-height:1.3}
+.board-directory .board-link > span{position:relative;z-index:1;color:#f0e8da}
+.board-directory .board-link .board-open,.board-directory .board-link .board-open span{color:#ffe1a4!important}
+.board-directory .board-link .board-open{position:absolute;z-index:2;left:14px;bottom:13px;margin:0}
+.board-directory .board-link::after{content:"";position:absolute;top:12px;right:11px;width:108px;height:96px;opacity:.58;mix-blend-mode:screen;pointer-events:none;background-repeat:no-repeat;background-position:center;background-size:contain;filter:sepia(.18);-webkit-mask-image:radial-gradient(ellipse at center,#000 48%,transparent 86%);mask-image:radial-gradient(ellipse at center,#000 48%,transparent 86%)}
+.board-directory .board-link[href*="growup-board-lounge.html"]::after{background-image:url("assets/growup-watercooler-illustration.jpg")}
+.board-directory .board-link[href*="growup-board-topics.html"]::after{background-image:url("assets/growup-board-topics-art.jpg")}
+.board-directory .board-link[href*="growup-board-weird.html"]::after{background-image:url("assets/growup-board-weird-art.jpg")}
+.board-directory .board-link[href*="growup-board-creative.html"]::after{background-image:url("assets/growup-board-creative-art.jpg")}
+.board-directory .board-link[href*="growup-board-plants.html"]{background:#727168;border-color:#97978b}
+.board-directory .board-link[href*="growup-board-plants.html"] b{max-width:none}
+.board-directory .board-link[href*="growup-board-plants.html"]::after{display:none}
+@media(max-width:760px){.board-directory .board-link{min-height:122px}}
+.layout .welcome .register-open{background:#d6ccb2;color:#201c17;border:1px solid #aa9d85;border-radius:0;box-shadow:none;font-weight:700}
+.layout .welcome .register-open:hover,.layout .welcome .register-open:focus-visible{background:#e3d8c1;border-color:#d0bd98;color:#171512}

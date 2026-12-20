@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111">
+<title>Greyhaven Institute for Vital Systems — Research Archive</title>
+<style>
+:root{--ink:#111;--muted:#626262;--line:#c9c9c9;--paper:#fff;--soft:#f3f3f3;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit}
+.topline{height:7px;background:var(--ink)}
+.masthead{max-width:1180px;margin:auto;padding:24px 32px 18px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--ink)}
+.identity{min-width:0;text-decoration:none}
+.identity small{display:block;font:11px/1.4 var(--sans);letter-spacing:.19em;text-transform:uppercase;color:#555}
+.identity strong{display:block;font:clamp(22px,3vw,34px)/1.15 var(--serif);font-weight:700;letter-spacing:-.035em}
+.actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.button{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:9px 12px;text-decoration:none;font:12px var(--sans);cursor:pointer;white-space:nowrap}
+.button:hover,.button:focus{background:var(--ink);color:white}
+.nav{border-bottom:1px solid var(--ink)}
+.navin{max-width:1180px;margin:auto;padding:0 32px;display:flex;gap:0;flex-wrap:wrap}
+.nav a{padding:13px 18px;text-decoration:none;font-size:13px;border-left:1px solid #ddd}
+.nav a:first-child{border-left:0;padding-left:0}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.shell{max-width:1180px;margin:auto;padding:30px 32px 70px}
+.crumb{font-size:12px;color:var(--muted);margin:0 0 22px}
+.crumb a{text-decoration-thickness:1px;text-underline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:38px;align-items:end;padding:8px 0 27px;border-bottom:4px solid var(--ink)}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#555}
+h1{max-width:850px;margin:10px 0 12px;font:clamp(36px,6.2vw,76px)/.98 var(--serif);letter-spacing:-.045em}
+.dek{max-width:770px;margin:0;color:#444;font:clamp(17px,2vw,21px)/1.5 var(--serif)}
+.record{border-left:1px solid var(--ink);padding:4px 0 4px 16px;font-size:12px;color:#444}
+.record b{display:block;color:var(--ink);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.record span{display:block;margin:5px 0}
+.columns{display:grid;grid-template-columns:minmax(0,760px) minmax(210px,1fr);gap:48px;padding-top:28px}
+.article{min-width:0}
+.section-label{display:flex;align-items:center;gap:12px;margin:0 0 15px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#555}
+.section-label:after{content:"";height:1px;background:#aaa;flex:1}
+.abstract{font:18px/1.72 var(--serif);margin:0 0 24px}
+.abstract strong{font-weight:700}
+.figure{margin:26px 0 27px;border:1px solid var(--ink);padding:15px;background:#fafafa}
+.figure svg{display:block;width:100%;height:auto;max-height:275px}
+.caption{border-top:1px solid #aaa;padding-top:9px;margin-top:10px;color:#555;font-size:11px;line-height:1.5}
+.subhead{font:28px/1.15 var(--serif);margin:34px 0 10px}
+.bodycopy{font:16px/1.75 var(--serif);color:#222}
+.bodycopy p{margin:0 0 16px}
+.data-note{border:1px solid #aaa;padding:14px 16px;margin:22px 0;background:#f8f8f8;font-size:13px;line-height:1.65}
+.data-note b{display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.timeline{margin:20px 0 28px;border-left:1px solid #111;padding-left:20px}
+.timeline-item{position:relative;padding:0 0 18px}
+.timeline-item:before{content:"";position:absolute;left:-25px;top:6px;width:9px;height:9px;background:#111;border-radius:50%}
+.timeline-item time{display:block;font:11px var(--sans);letter-spacing:.1em;color:#666;margin-bottom:4px}
+.timeline-item p{margin:0;font:15px/1.6 var(--serif)}
+.metadata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #aaa;border-left:1px solid #aaa;margin:18px 0 24px}
+.metadata div{padding:10px 12px;border-right:1px solid #aaa;border-bottom:1px solid #aaa;min-width:0}
+.metadata dt{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#666}
+.metadata dd{margin:4px 0 0;font:14px/1.45 var(--serif);overflow-wrap:anywhere}
+.paper{border-top:1px solid #111;padding:17px 0 19px}
+.paper:last-child{border-bottom:1px solid #111}
+.paper-meta{font:10px/1.5 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#666}
+.paper h3{font:25px/1.15 var(--serif);margin:7px 0 8px}
+.paper .summary{font:15px/1.65 var(--serif);color:#444;margin:0 0 10px}
+.paper details{border-top:1px solid #ddd;padding-top:9px}
+.paper summary{cursor:pointer;font-size:12px;font-weight:700;text-underline-offset:3px}
+.paper details p{font:15px/1.7 var(--serif);margin:10px 0 0;color:#292929}
+.paper details p+p{margin-top:9px}
+.pullquote{margin:24px 0;padding:16px 20px;border-left:4px solid var(--ink);background:var(--soft);font:italic 20px/1.5 var(--serif)}
+.tablewrap{overflow-x:auto;margin:20px 0 26px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 9px;border-top:1px solid #aaa}
+th{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.sidebar{min-width:0}
+.sidebox{border-top:3px solid var(--ink);padding:13px 0 18px;margin-bottom:22px}
+.sidebox h2{font:22px/1.2 var(--serif);margin:0 0 13px}
+.sidebox p,.sidebox li{font-size:13px;line-height:1.6;color:#444}
+.sidebox ul{list-style:none;padding:0;margin:0}
+.sidebox li{padding:10px 0;border-top:1px solid #ccc}
+.sidebox li a{font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}
+.archive{background:#111;color:white;padding:18px;margin:20px 0}
+.archive .kicker{color:#ccc}
+.archive h2{font:24px/1.15 var(--serif);margin:8px 0}
+.archive p{font-size:13px;line-height:1.6;color:#ddd;margin:7px 0}
+.archive a{color:white;text-underline-offset:3px}
+.foot{border-top:1px solid var(--ink);padding:18px 0 0;margin-top:45px;display:flex;justify-content:space-between;gap:20px;color:#555;font-size:11px}
+.en{display:inline}.zh{display:none}.bilingual .en{display:none}.bilingual .zh{display:inline}
+@media(max-width:760px){.masthead{padding:18px 18px 14px;align-items:flex-start;flex-direction:column}.actions{width:100%;flex-wrap:wrap}.navin{padding:0 18px}.nav a{padding:11px 12px}.nav a:first-child{padding-left:0}.shell{padding:22px 18px 50px}.hero{grid-template-columns:1fr;gap:20px}.record{max-width:none}.columns{grid-template-columns:1fr;gap:24px}.sidebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.foot{flex-direction:column}}
+@media(max-width:420px){body{font-size:15px}.nav a{font-size:12px;padding:9px 8px}.shell{padding-left:14px;padding-right:14px}.figure{padding:9px}.subhead{font-size:25px}}
+</style>
+<link rel="stylesheet" href="greyhaven-research-ui.css">
+<link rel="stylesheet" href="case-guide.css">
+</head>
+<body>
+<div class="topline"></div>
+<header class="masthead">
+  <a class="identity" href="greyhaven-research-home.html"><small><span class="en">Independent Research Archive · Greyhaven</span><span class="zh">独立研究档案 · 格雷黑文</span></small><strong><span class="en">Institute for Vital Systems</span><span class="zh">生命系统研究所</span></strong></a>
+  <div class="actions"><button class="button" id="language" type="button">中文 / EN</button><a class="button" href="growup-board-plants.html"><span class="en">← Community reference</span><span class="zh">← 返回论坛线索</span></a></div>
+</header>
+<nav class="nav" aria-label="Research sections"><div class="navin">
+  <a href="greyhaven-research-home.html"><span class="en">Home</span><span class="zh">首页</span></a><a class="active" href="greyhaven-research.html"><span class="en">Study</span><span class="zh">研究正文</span></a>
+  <a href="greyhaven-research-methods.html"><span class="en">Methods</span><span class="zh">方法</span></a>
+  <a href="greyhaven-research-papers.html"><span class="en">Papers</span><span class="zh">论文</span></a>
+  <a href="greyhaven-research-archive.html"><span class="en">Archive</span><span class="zh">档案</span></a>
+  <a href="greyhaven-research-related.html"><span class="en">Related work</span><span class="zh">相关研究</span></a>
+</div></nav>
+<main class="shell">
+  <p class="crumb"><a href="growup-board-plants.html"><span class="en">Grow Up / Plants &amp; Patterns</span><span class="zh">Grow Up / 植物与观察</span></a>　›　<span class="en">Research archive / Record GIVS-19-04</span><span class="zh">研究档案 / 编号 GIVS-19-04</span></p>
+  <section class="hero" id="overview">
+    <div><div class="kicker"><span class="en">Research dossier · 19 April 2019</span><span class="zh">研究档案 · 2019年4月19日</span></div>
+      <h1><span class="en">Vascular continuity and senescence</span><span class="zh">脉络连续性与衰老</span></h1>
+      <p class="dek"><span class="en">A comparative study of transport networks in perennial plants and mammalian tissue — and a disputed proposal about what living systems may share.</span><span class="zh">一项关于多年生植物与哺乳动物组织中输运网络的比较研究，以及一项颇具争议的生命系统共性假说。</span></p>
+    </div>
+    <div class="record"><b><span class="en">Record details</span><span class="zh">档案信息</span></b>
+      <span><span class="en">Lead author: Dr. Elian Vale</span><span class="zh">主要作者：Elian Vale 博士</span></span>
+      <span><span class="en">Series: Greyhaven Field Papers</span><span class="zh">系列：格雷黑文田野论文</span></span>
+      <span><span class="en">Status: archived · review incomplete</span><span class="zh">状态：已归档 · 评议未完成</span></span>
+    </div>
+  </section>
+  <div class="columns">
+    <article class="article">
+      <h2 class="section-label"><span class="en">Abstract</span><span class="zh">摘要</span></h2>
+      <p class="abstract"><strong><span class="en">Abstract.</span><span class="zh">摘要。</span></strong> <span class="en">This paper compares the branching structure of plant xylem with selected patterns of mammalian microvasculature. Across a limited set of mature specimens, the authors observed recurring features in distribution, repair, and local resource exchange. These similarities do not establish a shared mechanism, nor do they demonstrate transfer of lifespan between organisms. A later section advances that possibility as a hypothesis; the claim remains unverified and was not accepted as a conclusion by the review panel.</span><span class="zh">本文比较植物木质部的分支结构与哺乳动物微血管的部分模式。在有限的成熟样本中，作者观察到资源分配、局部修复和交换方式存在若干重复特征。这些相似性并不能证明两者具有共同机制，也不能证明生命期限能够在不同生物之间转移。论文后文将这种可能性作为假说提出；该主张尚未得到验证，评审小组也未将其视为研究结论。</span></p>
+      <section class="bodycopy">
+        <h2 class="subhead"><span class="en">Background: a damaged landscape</span><span class="zh">研究背景：受损的地方生态</span></h2>
+        <p><span class="en">The project began as a small survey attached to Greyhaven’s post-industrial land restoration programme. By the late twentieth century, workshops and a chemical works had replaced sections of wet meadow north of town. Residents reported poorer drainage, declining tree cover, and patches where young plants failed to establish. Researchers were asked to document how root systems responded to compacted, nutrient-poor ground.</span><span class="zh">这项研究最初是格雷黑文工业用地修复计划中的一项小型调查。到二十世纪后期，工坊和化工厂取代了镇北的一部分湿草地。居民反映排水状况变差、树木覆盖减少，一些地块的新生植物难以存活。研究人员受托记录根系如何应对板结且贫瘠的土壤。</span></p>
+        <p><span class="en">Vale’s team noticed that stressed roots produced irregular but persistent branching near old drainage channels. The comparison with vascular tissue was added later, after a visiting pathologist reviewed the image plates. The original grant described the work as environmental botany; the broader longevity question appears only in the final draft.</span><span class="zh">Vale 团队发现，受压的根系会在旧排水沟附近形成不规则却持续延伸的分支。与血管组织进行比较，是一位访问病理学家看过图版后才加入的。最初的资助申请将项目列为环境植物学研究；关于寿命的更大问题只出现在最终稿中。</span></p>
+      </section>
+      <figure class="figure">
+        <img class="sketch-plate" src="assets/vascular-comparison-sketch.svg" alt="Hand-drawn comparison sketch of plant xylem and a mammalian vessel network / 植物木质部与哺乳动物血管网络的手绘比较示意图">
+        <figcaption class="caption"><span class="mono">FIG. 01</span>　<span class="en">Branching patterns shown for comparison only. The diagram is schematic and does not imply biological equivalence.</span><span class="zh">分支形态仅用于比较。图示为示意图，不代表两种生物结构具有等同性。</span></figcaption>
+      </figure>
+      <figure class="note-figure">
+        <img src="assets/field-notes-parchment.svg" alt="Scanned-style handwritten field notes and a root sketch / 手写田野笔记与根系草图">
+        <aside class="margin-note"><div class="mono"><span class="en">MARGIN NOTE · 81-A</span><span class="zh">页边批注 · 81-A</span></div><p><span class="en">“Not a pattern in the leaves alone?” The question is written in a different hand from the dated observations.</span><span class="zh">“不只是叶片上的形态？”这句疑问与有日期的观察记录笔迹不同。</span></p><p><span class="en">Pencil marks connect the cistern sketch to sample GH-L04. The accession log does not explain the link.</span><span class="zh">铅笔线将蓄水池草图与样本 GH-L04 连在一起，档案登记簿没有说明两者关系。</span></p></aside>
+        <figcaption class="caption"><span class="mono">FIG. 02 · FIELD BOOK, LEAF 11</span>　<span class="en">Facsimile-style reconstruction from the 1987 notebook. Handwriting and diagram transcribed from the archived copy; scale not preserved.</span><span class="zh">根据1987年笔记制作的档案式复原图。文字与草图据归档副本转录，未保留原件比例。</span></figcaption>
+      </figure>
+      <section id="method" class="bodycopy">
+        <h2 class="subhead"><span class="en">Scope and method</span><span class="zh">研究范围与方法</span></h2>
+        <p><span class="en">The team examined preserved leaf sections, root cross-sections, and anonymised clinical slides supplied under a regional teaching agreement. Images were digitised and mapped for branching density, junction angle, and visible signs of tissue damage. The study did not involve living human subjects, grafting, or experimental exchange between plant and animal material.</span><span class="zh">研究团队检查了保存的叶片切片、根部横截面，以及依据地区教学协议提供的匿名临床切片。图像经数字化后，用于记录分支密度、交汇角度和可见组织损伤迹象。研究不涉及活体受试者、嫁接，也没有进行植物与动物材料之间的实验性互换。</span></p>
+        <p><span class="en">The dataset is small and uneven. Several samples came from the same Northwood plots, where soil conditions had been altered by decades of industrial use. The authors warn that environmental stress may explain some of the shared repair patterns. A note in the archived review copy questions whether those controls were adequate.</span><span class="zh">数据集规模较小，样本分布也不均衡。部分样本来自 Northwood 的同一片区域，当地土壤曾受数十年工业活动影响。作者提醒，环境压力可能解释部分相似的修复模式；一份归档评议稿则质疑相关对照是否充分。</span></p>
+        <p><span class="en">For each image, two readers independently marked branch points before comparing their annotations. Disagreements were retained in the working sheets rather than silently averaged out. The protocol measured shape and visible condition only; it did not test whether the networks carried the same substances, signals, or biological functions.</span><span class="zh">每张图像由两名阅片者独立标记分支点，再对照各自的标注。研究者将不一致的判断保留在工作表中，没有用平均值将其抹平。该方案只测量形态和可见状态，并未测试这些网络是否输送相同物质、信号或具有相同生物功能。</span></p>
+      </section>
+      <div class="section-label"><span class="en">Specimen register · selected entries</span><span class="zh">样本登记 · 部分条目</span></div>
+      <div class="tablewrap"><table><thead><tr><th><span class="en">Code</span><span class="zh">编号</span></th><th><span class="en">Material</span><span class="zh">材料</span></th><th><span class="en">Source / condition</span><span class="zh">来源 / 状态</span></th></tr></thead><tbody>
+        <tr><td>NW-R12</td><td><span class="en">Rowan root section</span><span class="zh">花楸根部切片</span></td><td><span class="en">Northwood boundary; compacted soil</span><span class="zh">Northwood 边缘；土壤板结</span></td></tr>
+        <tr><td>GH-L04</td><td><span class="en">Beech leaf vein plate</span><span class="zh">山毛榉叶脉图版</span></td><td><span class="en">Alder garden wall; source date disputed</span><span class="zh">Alder 花园围墙；采样日期有争议</span></td></tr>
+        <tr><td>MV-C19</td><td><span class="en">Anonymised microvascular slide</span><span class="zh">匿名微血管切片</span></td><td><span class="en">Teaching collection; consent record sealed</span><span class="zh">教学藏品；知情同意记录封存</span></td></tr>
+        <tr><td>NW-S03</td><td><span class="en">Drainage-channel soil core</span><span class="zh">排水沟土芯</span></td><td><span class="en">Industrial fill detected; control status unclear</span><span class="zh">检出工业填土；对照组身份不明</span></td></tr>
+      </tbody></table></div>
+      <div class="data-note"><b><span class="en">Cataloguing note · 2021 transfer</span><span class="zh">编目备注 · 2021年移交</span></b><span class="en">The label on sample GH-L04 does not match the date in the field ledger. A pencilled correction reads “after the west gate was sealed.” No corresponding maintenance order has been located.</span><span class="zh">样本 GH-L04 的标签日期与田野台账不一致。铅笔补记写着“西门封闭之后”。目前尚未找到对应的维护工单。</span></div>
+      <blockquote class="pullquote"><span class="en">“A resemblance is a place to begin asking questions. It is not evidence that one organism can inherit the duration of another.”</span><span class="zh">“相似之处可以成为问题的起点，但它不能证明一种生物能够继承另一种生物的生命期限。”</span></blockquote>
+      <section class="bodycopy">
+        <h2 class="subhead"><span class="en">Where the paper becomes disputed</span><span class="zh">争议从何而来</span></h2>
+        <p><span class="en">An appended memorandum, absent from the journal’s public catalogue, proposes that repeated exposure to a “stable external network” might slow cellular decline. It offers no reproducible protocol and cites observations from a single enclosed garden. Two reviewers marked the memorandum as speculative; a third requested that the field notes remain attached to the record.</span><span class="zh">论文附录中有一份未列入期刊公开目录的备忘录，提出持续接触“稳定的外部网络”或许能够减缓细胞衰退。备忘录没有提供可复现的实验方案，引用的观察也来自一处封闭花园。两位评审将其标为推测性材料；第三位评审要求将田野记录继续附在档案中。</span></p>
+        <p><span class="en">The institute’s present position is clear: the longevity proposal is not an established finding. The memorandum is preserved because its source material and chain of custody remain unresolved.</span><span class="zh">研究所目前的立场很明确：延长寿命的设想并非已确立的研究发现。之所以保留这份备忘录，是因为其材料来源和保管流转记录仍未厘清。</span></p>
+      </section>
+      <div class="tablewrap"><table><thead><tr><th><span class="en">Review record</span><span class="zh">评议记录</span></th><th><span class="en">Finding</span><span class="zh">记录</span></th></tr></thead><tbody>
+        <tr><td>2019-04-19</td><td><span class="en">Initial paper deposited; supporting slides catalogued.</span><span class="zh">论文初稿归档；支持材料切片完成编目。</span></td></tr>
+        <tr><td>2019-06-02</td><td><span class="en">Review panel accepts comparative observations, rejects longevity claim as unsupported.</span><span class="zh">评审小组接受比较观察结果，认为寿命主张缺乏依据。</span></td></tr>
+        <tr><td>2021-11-08</td><td><span class="en">Supplementary field notebook transferred from the Alder Parish collection.</span><span class="zh">补充田野笔记由 Alder 教区档案移交。</span></td></tr>
+      </tbody></table></div>
+      <section class="bodycopy">
+        <h2 class="subhead"><span class="en">Provenance and chain of custody</span><span class="zh">来源与保管记录</span></h2>
+        <p><span class="en">The public catalogue lists the main paper and its microscopy plates. It does not list the field notebook, the garden access register, or the handwritten amendments to the specimen labels. Those materials entered the archive in separate transfers over twelve years, with gaps in the accession log.</span><span class="zh">公开目录列出了论文正文和显微图版，但没有列出田野笔记、花园出入登记簿，也没有列出样本标签上的手写更改。这些材料在十二年间分批进入档案，登记记录中存在缺页。</span></p>
+        <p><span class="en">A typed inventory attributes the first transfer to the “Alder Parish Restoration Committee.” The committee name does not appear in the town’s published planning minutes for that year. The archive has retained the attribution but marked it unverified.</span><span class="zh">一份打字清单将第一批材料的移交方标为“Alder 教区修复委员会”。该名称并未出现在镇政府当年公开的规划会议记录中。档案保留了这项来源说明，同时标记为尚未核实。</span></p>
+      </section>
+      <div class="section-label"><span class="en">Archive timeline</span><span class="zh">档案时间线</span></div>
+      <div class="timeline">
+        <div class="timeline-item"><time><span class="en">1982 · FIELD SITE REGISTERED</span><span class="zh">1982年 · 田野地点登记</span></time><p><span class="en">A small walled plot beside St. Alder’s is listed as a “community propagation garden.” Access is recorded through the parish office.</span><span class="zh">St. Alder 教堂旁的一块围墙地被登记为“社区育苗花园”，出入手续由教区办公室记录。</span></p></div>
+        <div class="timeline-item"><time><span class="en">1987 · NORTHWOOD SURVEY</span><span class="zh">1987年 · Northwood 调查</span></time><p><span class="en">Soil and root samples collected after a drainage survey. Several pages of the notebook are missing from the surviving copy.</span><span class="zh">排水调查后采集土壤与根系样本。现存副本缺少数页笔记。</span></p></div>
+        <div class="timeline-item"><time><span class="en">1991 · ADDENDUM WITHHELD</span><span class="zh">1991年 · 补遗被撤下</span></time><p><span class="en">An addendum is separated from the public paper following an internal review. The author field is left blank.</span><span class="zh">内部评议后，一份补遗从公开论文中拆出。作者栏留空。</span></p></div>
+        <div class="timeline-item"><time><span class="en">2021 · MATERIALS TRANSFERRED</span><span class="zh">2021年 · 材料移交</span></time><p><span class="en">Alder Parish papers arrive in a sealed carton. The receipt lists no individual donor.</span><span class="zh">Alder 教区文件装在封存纸箱中移交，收据未注明个人捐赠者。</span></p></div>
+      </div>
+      <section class="bodycopy">
+        <h2 class="subhead"><span class="en">Selected references</span><span class="zh">参考资料选录</span></h2>
+        <div class="tablewrap"><table><thead><tr><th><span class="en">Reference</span><span class="zh">资料</span></th><th><span class="en">Archive note</span><span class="zh">档案备注</span></th></tr></thead><tbody>
+          <tr><td>Vale, E. &amp; Harker, M. (2019). <i>Branching Networks in Perennial Systems</i>.</td><td><span class="en">Greyhaven Field Papers 12(4), pp. 41–63. Review copy.</span><span class="zh">《格雷黑文田野论文》12卷4期，第41–63页。评议稿。</span></td></tr>
+          <tr><td>Northwood Restoration Office (1987). <i>Soil Recovery: Initial Survey Notes</i>.</td><td><span class="en">Box NW-7. Appendix map missing from public copy.</span><span class="zh">档案盒 NW-7。公开副本缺少附录地图。</span></td></tr>
+          <tr><td>Anonymous (1991). <i>Notes on Continuity and Decline</i>.</td><td><span class="en">Unpublished addendum. Attribution disputed.</span><span class="zh">未发表补遗。作者归属存在争议。</span></td></tr>
+        </tbody></table></div>
+      </section>
+      <section id="papers" class="bodycopy">
+        <h2 class="subhead"><span class="en">Additional research papers</span><span class="zh">其他研究论文</span></h2>
+        <p><span class="en">Selected publications from the Greyhaven archive. Open a record to read its extended abstract and catalog notes.</span><span class="zh">以下为格雷黑文档案中的部分研究成果。展开条目可阅读较完整的摘要和编目备注。</span></p>
+        <article class="paper">
+          <div class="paper-meta"><span class="en">Soil ecology · 2024 · Dr. Mira Harker and A. Bell · GIVS-24-11</span><span class="zh">土壤生态 · 2024年 · Mira Harker 博士、A. Bell · GIVS-24-11</span></div>
+          <h3><span class="en">A decade after closure: soil recovery across the Northwood industrial fringe</span><span class="zh">工厂关闭十年后：Northwood 工业边缘地带的土壤恢复</span></h3>
+          <p class="summary"><span class="en">Repeated soil sampling finds uneven recovery across former workshop lots. Organic matter has increased in several plots, while drainage and trace-metal readings remain inconsistent.</span><span class="zh">连续土壤采样显示，旧工坊地块的恢复并不均衡。部分地块的有机质有所增加，但排水状况和微量金属检测结果仍不稳定。</span></p>
+          <details><summary><span class="en">Read extended abstract</span><span class="zh">展开阅读摘要</span></summary>
+            <p><span class="en">The study revisits twelve plots first mapped during the 2013 remediation survey. Researchers measured acidity, water retention, organic carbon, and selected metal residues at two depths over four seasons. The clearest improvement appeared in open grassland where contaminated fill had been removed. Shaded plots beside old masonry showed slower change and greater variation between sampling dates.</span><span class="zh">研究团队重新调查了 2013 年修复计划中绘制的十二个地块，连续四季测量两个深度的酸碱度、保水能力、有机碳和部分金属残留。清除污染填土后的开阔草地改善最明显；旧砖墙旁的阴湿地块变化较慢，不同采样日期之间的差异也更大。</span></p>
+            <p><span class="en">The authors caution that “recovery” is not a return to a single historical baseline. Several reference samples came from the St. Alder boundary garden, whose soil history is poorly documented. The paper recommends publishing the full sampling map before those plots are used as controls in future work.</span><span class="zh">作者提醒，“恢复”并不意味着回到某个单一的历史基准。部分对照样本取自 St. Alder 边界花园，但该处土壤历史记录并不完整。论文建议，在未来将这些地块作为对照之前，先公开完整的采样地图。</span></p>
+          </details>
+        </article>
+        <article class="paper">
+          <div class="paper-meta"><span class="en">Evolutionary biology · 2018 · Prof. Rowan Saye · GIVS-18-06</span><span class="zh">进化生物学 · 2018年 · Rowan Saye 教授 · GIVS-18-06</span></div>
+          <h3><span class="en">Adaptation at the urban edge: inherited change or a flexible response?</span><span class="zh">城市边缘的适应：遗传变化，还是可塑性反应？</span></h3>
+          <p class="summary"><span class="en">A comparison of three hardy plant populations asks whether visible differences near roads and industrial ground persist across generations.</span><span class="zh">研究比较了三种耐受性较强的植物种群，探讨道路和工业地带附近的形态差异是否会代际延续。</span></p>
+          <details><summary><span class="en">Read extended abstract</span><span class="zh">展开阅读摘要</span></summary>
+            <p><span class="en">Seeds collected from roadside, riverbank, and sheltered garden populations were raised under the same greenhouse conditions. Some differences in leaf thickness and flowering time remained, which is consistent with inherited variation; other traits narrowed after one generation in a shared environment. The authors conclude that local adaptation and short-term plastic responses may both be involved.</span><span class="zh">研究者将采自路边、河岸和避风花园的种子放在相同温室条件下培育。叶片厚度和开花时间的部分差异仍然存在，这与遗传变异相符；另一些特征在共同环境中繁育一代后则有所缩小。作者认为，局部适应与短期可塑性反应可能同时发挥作用。</span></p>
+            <p><span class="en">The paper explicitly rejects a simple “stronger life” interpretation. Survival in polluted or disturbed ground can carry costs, and the study provides no evidence that environmental stress produces a universal route to longer life. An editor’s annotation notes that a later draft removed a more speculative paragraph about cross-species inheritance.</span><span class="zh">论文明确反对将结果简单解释为“生命变得更强”。在污染或受扰动土壤中存活可能伴随代价，本研究也没有证据表明环境压力会带来普遍的延寿路径。编辑批注指出，后续草稿删去了一段关于跨物种遗传的推测性文字。</span></p>
+          </details>
+        </article>
+        <article class="paper">
+          <div class="paper-meta"><span class="en">Comparative evolution · 2003 · E. Vale, M. Harker · GIVS-03-02</span><span class="zh">比较进化研究 · 2003年 · E. Vale、M. Harker · GIVS-03-02</span></div>
+          <h3><span class="en">Branching forms through time: a cautionary comparison of roots and vessels</span><span class="zh">跨越时间的分支形态：根系与血管的审慎比较</span></h3>
+          <p class="summary"><span class="en">A historical review traces similar branching geometries across unrelated organisms, while distinguishing visual resemblance from shared ancestry or function.</span><span class="zh">一篇历史综述梳理了不同生物中相似的分支几何形态，同时区分外观相似、共同祖先与功能相同这几种不同概念。</span></p>
+          <details><summary><span class="en">Read extended abstract</span><span class="zh">展开阅读摘要</span></summary>
+            <p><span class="en">Using herbarium drawings, anatomical plates, and early microscope records, the authors review how branching patterns have been described in roots, fungal filaments, and animal vessels. They argue that branching is a recurring solution to moving resources through space, but similar shapes can emerge independently under different constraints.</span><span class="zh">作者查阅植物标本图、解剖图版和早期显微记录，回顾根系、真菌丝和动物血管中的分支形态如何被描述。他们认为，分支是生物在空间中输送资源时反复出现的一种结构方案，但相似形态可能在不同约束下独立产生。</span></p>
+            <p><span class="en">A hand-added note in the archive copy asks whether the old walled garden should be treated as an ecological site or as a “living collection.” The question is not discussed in the published text. A cross-reference points to accession 81-A, the parish notebook catalogued with the current study.</span><span class="zh">档案副本中的手写批注提出：那座旧围墙花园应被视作生态地点，还是“活体藏品”？公开发表的正文没有讨论这个问题。批注还指向编号 81-A，也就是随本研究一同编目的教区笔记。</span></p>
+          </details>
+        </article>
+      <article class="paper"><div class="paper-meta"><span class="en">Comparative tissue studies · 2011 · E. Vale, N. Ivers · GIVS-11-07</span><span class="zh">比较组织研究 · 2011年 · E. Vale、N. Ivers · GIVS-11-07</span></div><h3><a href="greyhaven-research-papers.html#interfaces"><span class="en">At the boundary of root and vessel: plant–animal tissue interfaces</span><span class="zh">根与血管的边界：动植物组织接触面</span></a></h3><p class="summary"><span class="en">An archived working paper asks whether local repair at the boundary between plant and animal tissue could ever become lasting integration. Its images do not show that it did.</span><span class="zh">一篇归档工作稿追问，动植物组织接触面上的局部修复能否发展成持久融合；现有图像并未显示这种结果。</span></p></article>
+<article class="paper"><div class="paper-meta"><span class="en">Longevity hypothesis · 2016 · E. Vale, M. Harker · GIVS-16-03</span><span class="zh">延寿假说 · 2016年 · E. Vale、M. Harker · GIVS-16-03</span></div><h3><a href="greyhaven-research-papers.html#longevity"><span class="en">Borrowed seasons: could a perennial partner extend an animal lifespan?</span><span class="zh">借来的四季：多年生植物能延长动物寿命吗？</span></a></h3><p class="summary"><span class="en">The proposal imagines reciprocal plant–animal support as a route to longer life. Reviewers declined it for lack of a demonstrated mechanism or evidence of benefit.</span><span class="zh">该方案设想通过动植物间的双向支持延长生命。评审者认为既无明确机制，也无获益证据，因此未予通过。</span></p></article>
+<article class="paper"><div class="paper-meta"><span class="en">Philosophy of biology · 2020 · unsigned · GIVS-20-09</span><span class="zh">生物学哲学 · 2020年 · 未署名 · GIVS-20-09</span></div><h3><a href="greyhaven-research-papers.html#shared-life"><span class="en">A shared organism? Notes on identity after plant–animal union</span><span class="zh">一个共同的生命？动植物结合后的身份问题</span></a></h3><p class="summary"><span class="en">A withdrawn essay considers the wish to join a longer-lived life. It describes an aspiration, not an achieved biological outcome.</span><span class="zh">一篇撤回的文章讨论人希望与更长寿的生命结合的愿望；它记录的是一种向往，而非已实现的生物学结果。</span></p></article>
+      </section>
+      <section class="archive" id="archive">
+        <div class="kicker"><span class="en">Restricted attachment · accession 81-A</span><span class="zh">受限附件 · 登记号 81-A</span></div>
+        <h2 id="alder-notebook"><span class="en">The Alder Parish field notebook</span><span class="zh">Alder 教区田野笔记</span></h2>
+        <p><span class="en">The notebook’s cover identifies the site as the walled garden at St. Alder’s. Later pages record recurring night observations and a “continuity service” held after the public garden was closed. The original author is not listed.</span><span class="zh">笔记封面将观察地点标注为 St. Alder 教堂的围墙花园。后续页面记录了多次夜间观察，以及公共花园关闭后举行的一场“延续礼”。原作者姓名未登记。</span></p>
+        <p><a href="st-alder-history.html"><span class="en">Compare the parish history →</span><span class="zh">对照教区历史 →</span></a></p>
+      </section>
+    </article>
+    <aside class="sidebar">
+      <section class="sidebox"><h2><span class="en">At a glance</span><span class="zh">研究速览</span></h2><ul>
+        <li><b><span class="en">Question</span><span class="zh">问题</span></b><br><span class="en">Do branching networks share repair patterns?</span><span class="zh">不同生物的分支网络是否存在相似修复模式？</span></li>
+        <li><b><span class="en">Evidence</span><span class="zh">材料</span></b><br><span class="en">Archived tissue slides and plant specimens</span><span class="zh">归档组织切片与植物样本</span></li>
+        <li><b><span class="en">Conclusion</span><span class="zh">结论</span></b><br><span class="en">A comparison, not proof of shared life or transferable longevity</span><span class="zh">仅为比较研究，不构成共同生命机制或寿命可转移的证明</span></li>
+      </ul></section>
+      <section class="sidebox" id="related"><h2><span class="en">Related records</span><span class="zh">相关档案</span></h2><ul>
+        <li><a href="#archive"><span class="en">Northwood soil stress and root repair</span><span class="zh">Northwood 土壤压力与根系修复</span></a><br><span class="en">Field note · 1987</span><span class="zh">田野记录 · 1987年</span></li>
+        <li><a href="#archive"><span class="en">The enclosed garden observations</span><span class="zh">封闭花园观察记录</span></a><br><span class="en">Unpublished addendum · 1991</span><span class="zh">未发表补遗 · 1991年</span></li>
+        <li><a href="greyhaven-culture.html"><span class="en">St. Alder’s annual seed blessing</span><span class="zh">St. Alder 教堂的年度种子祝福仪式</span></a><br><span class="en">Greyhaven Gazette · Culture</span><span class="zh">《格雷黑文公报》· 文化</span></li>
+      </ul></section>
+      <section class="sidebox"><h2><span class="en">Editorial note</span><span class="zh">编者说明</span></h2><p><span class="en">This archive preserves disputed and incomplete material for research history. Inclusion does not imply endorsement. Several cited field records cannot currently be located in the public catalogue.</span><span class="zh">本档案为研究史保存存在争议或尚未完成的材料。收录不代表认可。部分引用的田野记录目前无法在公开目录中查到。</span></p></section>
+      <section class="sidebox"><h2><span class="en">Research contact</span><span class="zh">研究联系人</span></h2><p><b>Dr. Elian Vale</b><br><span class="en">Comparative Systems Group<br>Correspondence on this record is held pending review of the accession log.</span><span class="zh">比较系统研究组<br>关于此档案的来信暂缓处理，等待移交登记簿复核。</span></p></section>
+    </aside>
+  </div>
+  <footer class="foot"><span><span class="en">Greyhaven Institute for Vital Systems · Archive copy</span><span class="zh">格雷黑文生命系统研究所 · 档案副本</span></span><span><span class="en">Record GIVS-19-04 · Revision 3</span><span class="zh">档案 GIVS-19-04 · 修订版3</span></span></footer>
+</main>
+<script>
+let chinese=false;document.getElementById('language').addEventListener('click',()=>{chinese=!chinese;document.body.classList.toggle('bilingual',chinese);document.documentElement.lang=chinese?'zh':'en'});
+</script>
+<script src="site-language.js"></script><script src="case-guide.js"></script>
+</body>
+</html>

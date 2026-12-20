@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>St. Alder’s · Jamie’s investigation</title><link rel="stylesheet" href="final-investigation.css"><link rel="stylesheet" href="case-guide.css">
+</head>
+<body><header class="mast"><a class="identity" href="jamie-notes.html"><span class="seal" aria-hidden="true">✥</span><span><small>GREYHAVEN · JAMIE</small><strong><span class="en">Field investigation</span><span class="zh">现场调查</span></strong></span></a>
+<button id="lang" class="outline">中文 / EN</button></header>
+<main><div class="intro"><span class="eyebrow">CASE 001 · ST. ALDER’S</span>
+<h1><span class="en">At the church</span><span class="zh">抵达教堂</span></h1>
+<p><span class="en">The records point here. Look around St. Alder’s and compare what you find with Alex’s messages.</span><span class="zh">线索指向这里。探索 St. Alder 教堂，将现场发现与 Alex 的私信相互对照。</span></p></div>
+<nav id="scene-nav" class="scene-nav" aria-label="Scenes"></nav>
+<div class="workspace"><section class="scene-panel">
+<div class="scene-title"><span id="scene-number" class="eyebrow"></span><h2 id="scene-title"></h2></div>
+<div class="stage" id="stage"><img id="scene-image" alt=""><div id="hotspots"></div></div>
+<div class="scene-caption"><span class="en">Select a marker or an item below to inspect it.</span><span class="zh">点击画面标记或下方条目进行查看。</span></div>
+<div id="item-list" class="item-list"></div>
+</section><aside class="panel"><div class="panel-head"><span class="eyebrow">FIELD NOTES</span><h2><span class="en">Inspection</span><span class="zh">现场查看</span></h2></div>
+<div id="inspection" aria-live="polite"></div>
+<div class="log-head"><span class="eyebrow">EVIDENCE LOG</span><h2><span class="en">Collected notes</span><span class="zh">已记录线索</span></h2></div>
+<div class="progress"><span id="progress-fill"></span></div><p id="progress-label" class="muted"></p>
+<ul id="field-required" class="field-required"></ul><ul id="log"></ul><button id="reset" class="outline"><span class="en">Reset investigation</span><span class="zh">重置调查</span></button>
+</aside></div>
+<footer><a href="jamie-notes.html"><span class="en">← Back to Jamie’s notes</span><span class="zh">← 返回 Jamie 的推理笔记</span></a><span class="eyebrow">ST. ALDER’S · GREYHAVEN</span></footer>
+</main><script>
+document.getElementById('lang').onclick=()=>{const z=document.body.classList.toggle('bilingual');document.documentElement.lang=z?'zh':'en'};
+</script><script src="final-investigation.js"></script><script src="site-language.js"></script><script src="case-guide.js"></script>
+</body></html>

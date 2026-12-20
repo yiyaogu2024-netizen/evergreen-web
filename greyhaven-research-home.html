@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greyhaven Institute for Vital Systems — Research Archive</title>
+
+<style>
+.home-wrap{max-width:1180px;margin:auto;padding:28px 32px 70px;color:#ded6c6}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:34px;align-items:center;padding:clamp(26px,4vw,46px);border:1px solid #51493a;border-left:4px solid #806965;background:radial-gradient(ellipse at 85% 12%,rgba(100,81,52,.16),transparent 34%),linear-gradient(125deg,#1b1914 0%,#201e18 56%,#171611 100%);box-shadow:0 16px 45px rgba(0,0,0,.22)}
+.home-hero h1{font:700 clamp(38px,5.5vw,68px)/1.02 Georgia,"Times New Roman",serif;margin:12px 0;letter-spacing:.005em;color:#eee5d4}
+.home-hero p{max-width:680px;font:18px/1.7 Georgia,"Times New Roman",serif;color:#d1c8b6;margin:0}
+.home-hero .eyebrow{font:10px/1.5 Consolas,"Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#b5a889}
+.home-figure{margin:0;border:1px solid #51483a;padding:8px;background:#171611;transform:rotate(.4deg)}
+.home-figure img{display:block;width:100%;height:auto;filter:sepia(.18) saturate(.72) contrast(.94)}
+.home-figure figcaption{padding:8px 4px 1px;color:#b5a889;font:10px/1.5 Consolas,"Courier New",monospace;letter-spacing:.1em}
+.portal-search{margin:24px 0 28px;padding:16px 18px;background:#1a1813;border:1px solid #484238;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.portal-search label{grid-column:1/-1;color:#b9ad94;font:11px/1.4 Consolas,"Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+.portal-search input{width:100%;min-width:0;background:#0f0e0b;border:1px solid #5b5243;color:#e4dccb;padding:13px 14px;font:16px Georgia,"Times New Roman",serif;border-radius:0}
+.portal-search input::placeholder{color:#948b78}
+.portal-search button{border:1px solid #9a8868;background:#272219;color:#e1d4b7;padding:0 20px;font:12px Consolas,"Courier New",monospace;letter-spacing:.08em;cursor:pointer}
+.portal-search button:hover{background:#3a3020}
+.search-results{grid-column:1/-1;border-top:1px solid #484238;padding-top:10px;display:none}
+.search-results.open{display:block}
+.search-results a{display:block;padding:9px 0;border-bottom:1px solid #383329;color:#d5c6a5;text-decoration:none}
+.search-results a:hover{text-decoration:underline}
+.search-results small{display:block;color:#9f967f;font:10px Consolas,"Courier New",monospace;letter-spacing:.08em;margin-top:3px}
+.home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #574d3e;border-bottom:1px solid #574d3e;margin-bottom:34px}
+.home-stat{padding:17px 18px;border-right:1px solid #433c31}.home-stat:last-child{border-right:0}
+.home-stat b{display:block;color:#e1d4b7;font:26px Georgia,serif}.home-stat span{font:10px/1.5 Consolas,"Courier New",monospace;letter-spacing:.09em;color:#a99f88;text-transform:uppercase}
+.home-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);gap:34px}
+.home-section-title{display:flex;align-items:center;gap:12px;margin:0 0 15px;color:#b9ad94;font:11px Consolas,"Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
+.home-section-title:after{content:"";height:1px;background:#4c4437;flex:1}
+.feature-record{position:relative;border:1px solid #51493a;background:linear-gradient(120deg,#1b1914,#171611);padding:22px 24px;margin-bottom:28px}
+.feature-record .meta,.topic-card .meta{font:10px Consolas,"Courier New",monospace;letter-spacing:.11em;color:#b5a889;text-transform:uppercase}
+.feature-record h2{font:clamp(27px,3.2vw,39px)/1.15 Georgia,serif;color:#e4dbc9;margin:10px 0}
+.feature-record p{font:15px/1.7 Georgia,serif;color:#c9c0af;max-width:750px}
+.feature-record a,.topic-card a,.side-record a{color:#d1bfa0;text-underline-offset:3px}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.topic-card{border:1px solid #484238;background:#191813;padding:16px;min-width:0}
+.topic-card h3{font:21px/1.2 Georgia,serif;color:#e0d7c5;margin:8px 0}
+.topic-card p{font:14px/1.65 Georgia,serif;color:#bfb6a5;margin:0 0 12px}
+.side-record{border-top:2px solid #806965;padding:14px 0;margin-bottom:18px}
+.side-record h3{font:21px/1.2 Georgia,serif;color:#e0d7c5;margin:6px 0}
+.side-record p{font:14px/1.65 Georgia,serif;color:#beb5a4;margin:7px 0}
+.home-note{padding:16px;border-left:3px solid #806965;background:#1b1914;color:#cfc5b3;font:14px/1.7 Georgia,serif}
+.home-note b{display:block;font:10px Consolas,"Courier New",monospace;letter-spacing:.12em;color:#b5a889;margin-bottom:7px}
+.home-footer{border-top:1px solid #4c4437;margin-top:42px;padding-top:15px;color:#a79d88;font:10px/1.6 Consolas,"Courier New",monospace;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.en,.home-en{display:inline}.zh,.home-zh{display:none}.bilingual .en,.bilingual .home-en{display:none}.bilingual .zh,.bilingual .home-zh{display:inline}
+.home-wrap{padding-top:36px}
+.home-hero{gap:clamp(28px,4vw,52px);padding:clamp(30px,4.5vw,52px)}
+.home-hero h1{max-width:690px;font-size:clamp(36px,4.7vw,58px);line-height:1.08}
+.home-hero p{max-width:620px}
+.masthead .identity{max-width:min(100%,720px)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.masthead .identity{display:block;flex:1;min-width:0}
+.masthead .identity small,.masthead .identity strong{display:block}
+.masthead .actions{display:flex;align-items:center;justify-content:flex-end;flex-shrink:0;flex-wrap:wrap}
+.masthead .identity small{line-height:1.7}
+.masthead .identity strong{line-height:1.2}
+.navin{display:flex;align-items:stretch;flex-wrap:wrap;gap:0;max-width:1180px;margin:0 auto;padding:0 32px}
+.nav a{display:block;padding:13px 16px;text-decoration:none;border-right:1px solid #403b31;font:11px/1.4 Consolas,"Courier New",monospace;letter-spacing:.06em;white-space:nowrap}
+.nav a:first-child{padding-left:0}
+.nav a:hover,.nav a.active{box-shadow:inset 0 -2px 0 #806965;color:#ded1ba}
+@media(max-width:760px){.masthead{padding:18px;align-items:flex-start;flex-direction:column;gap:14px}.masthead .actions{width:100%;justify-content:flex-start}.navin{padding:0 18px}.nav a{padding:11px 12px}.nav a:first-child{padding-left:0}.home-wrap{padding:22px 18px 50px}.home-hero{grid-template-columns:1fr}.home-figure{max-width:480px}.home-columns{grid-template-columns:1fr}.home-stats{grid-template-columns:1fr}.home-stat{border-right:0;border-bottom:1px solid #433c31}.home-stat:last-child{border-bottom:0}}
+@media(max-width:500px){.masthead .identity{max-width:100%}.navin{padding:0 14px}.nav a{font-size:10px;padding:9px 7px}.home-wrap{padding-left:14px;padding-right:14px}.topic-grid{grid-template-columns:1fr}.portal-search{grid-template-columns:minmax(0,1fr)}.portal-search label,.search-results{grid-column:1}.portal-search button{min-height:42px}}
+</style>
+<link rel="stylesheet" href="greyhaven-research-ui.css">
+<link rel="stylesheet" href="case-guide.css">
+</head>
+<body><div class="topline"></div>
+<header class="masthead"><a class="identity" href="greyhaven-research-home.html"><small><span class="en">Independent Research Archive · Greyhaven</span><span class="zh">独立研究档案 · 格雷黑文</span></small><strong><span class="en">Institute for Vital Systems</span><span class="zh">生命系统研究所</span></strong></a><div class="actions"><button class="button" id="language" type="button">中文 / EN</button><a class="button" href="greyhaven-startpage.html"><span class="en">← Greyhaven</span><span class="zh">← 格雷黑文</span></a></div></header>
+<nav class="nav" aria-label="Research sections"><div class="navin"><a class="active" href="greyhaven-research-home.html"><span class="en">Home</span><span class="zh">首页</span></a><a href="greyhaven-research.html"><span class="en">Study</span><span class="zh">研究正文</span></a><a href="greyhaven-research-methods.html"><span class="en">Methods</span><span class="zh">方法</span></a><a href="greyhaven-research-papers.html"><span class="en">Papers</span><span class="zh">论文</span></a><a href="greyhaven-research-archive.html"><span class="en">Archive</span><span class="zh">档案</span></a><a href="greyhaven-research-related.html"><span class="en">Related work</span><span class="zh">相关研究</span></a></div></nav>
+<main class="home-wrap">
+  <section class="home-hero"><div><div class="eyebrow"><span class="en">Greyhaven · Independent research archive</span><span class="zh">格雷黑文 · 独立研究档案</span></div><h1><span class="en">The study of living systems.</span><span class="zh">生命系统研究档案</span></h1><p><span class="en">An institute archive for local ecology, evolutionary biology, and comparative studies. Read the published record; follow the notes where the record becomes uncertain.</span><span class="zh">一座聚焦地方生态、进化生物学与比较研究的机构档案。阅读正式研究记录，也可以沿着那些尚不确定的批注继续查找。</span></p></div><figure class="home-figure"><img src="assets/vascular-comparison-sketch.svg" alt="Hand-drawn field sketch / 手绘田野草图"><figcaption>PLATE 01 · NORTHWOOD FIELD PAPERS</figcaption></figure></section>
+  <form class="portal-search" id="archiveSearch"><label for="q"><span class="en">Search papers, authors, and archive records</span><span class="zh">搜索论文、作者与档案记录</span></label><input id="q" name="q" type="search" placeholder="e.g. Northwood soil, vascular continuity, Alder archive" autocomplete="off"><button type="submit"><span class="en">SEARCH</span><span class="zh">检索</span></button><div class="search-results" id="searchResults" aria-live="polite"></div></form>
+  <section class="home-stats" aria-label="Archive overview"><div class="home-stat"><b>04</b><span><span class="en">Research fields</span><span class="zh">研究主题</span></span></div><div class="home-stat"><b>03</b><span><span class="en">Recent papers</span><span class="zh">近期论文</span></span></div><div class="home-stat"><b>81-A</b><span><span class="en">Restricted collection</span><span class="zh">受限档案组</span></span></div></section>
+  <div class="home-columns"><section><h2 class="home-section-title"><span class="en">Featured study</span><span class="zh">重点研究</span></h2><article class="feature-record"><div class="meta">GIVS-19-04 · COMPARATIVE SYSTEMS · 2019</div><h2><span class="en">Vascular continuity and senescence</span><span class="zh">脉络连续性与衰老</span></h2><p><span class="en">A comparison of branching structures in perennial plants and mammalian tissue. The accepted paper is cautious; an appended memorandum and the field notes remain under review.</span><span class="zh">一项关于多年生植物与哺乳动物组织分支结构的比较研究。正式论文的结论较为谨慎，附加备忘录与田野笔记仍在复核中。</span></p><a href="greyhaven-research.html"><span class="en">Read the study and figures →</span><span class="zh">阅读研究正文与图示 →</span></a></article>
+    <h2 class="home-section-title"><span class="en">Research fields</span><span class="zh">研究方向</span></h2><div class="topic-grid"><article class="topic-card"><div class="meta">01 · SOIL ECOLOGY</div><h3><span class="en">Industrial ground and recovery</span><span class="zh">工业用地与生态恢复</span></h3><p><span class="en">Soil condition, water retention, and root response across the Northwood fringe.</span><span class="zh">研究 Northwood 边缘地带的土壤状况、保水能力与根系反应。</span></p><a href="greyhaven-research-papers.html#soil"><span class="en">View recent paper →</span><span class="zh">查看近期论文 →</span></a></article><article class="topic-card"><div class="meta">02 · EVOLUTIONARY BIOLOGY</div><h3><span class="en">Adaptation at the urban edge</span><span class="zh">城市边缘的生物适应</span></h3><p><span class="en">Inherited variation and flexible responses in local plant populations.</span><span class="zh">地方植物种群中的遗传变异与可塑性反应。</span></p><a href="greyhaven-research-papers.html#evolution"><span class="en">View recent paper →</span><span class="zh">查看近期论文 →</span></a></article><article class="topic-card"><div class="meta">03 · COMPARATIVE SYSTEMS</div><h3><span class="en">Branching forms and living networks</span><span class="zh">分支形态与生命网络</span></h3><p><span class="en">A careful distinction between resemblance, function, and shared biological history.</span><span class="zh">审慎区分形态相似、功能相同与共同生物历史。</span></p><a href="greyhaven-research-papers.html#branching"><span class="en">View related work →</span><span class="zh">查看相关研究 →</span></a></article><article class="topic-card"><div class="meta">04 · FIELD ARCHIVE</div><h3><span class="en">Alder Parish collection</span><span class="zh">Alder 教区档案</span></h3><p><span class="en">Field notebooks, garden access records, and an incomplete transfer log.</span><span class="zh">田野笔记、花园出入记录与一份不完整的移交台账。</span></p><a href="greyhaven-research-archive.html"><span class="en">Open accession 81-A →</span><span class="zh">打开档案编号 81-A →</span></a></article></div></section>
+    <aside><h2 class="home-section-title"><span class="en">Recent records</span><span class="zh">近期记录</span></h2><article class="side-record"><div class="meta">2024 · GIVS-24-11</div><h3><span class="en">Soil recovery across Northwood</span><span class="zh">Northwood 土壤恢复调查</span></h3><p><span class="en">Four-season measurements remain uneven around old masonry.</span><span class="zh">旧砖墙附近的四季测量结果仍不均衡。</span></p><a href="greyhaven-research-papers.html#soil"><span class="en">Read record →</span><span class="zh">阅读记录 →</span></a></article><article class="side-record"><div class="meta">2018 · GIVS-18-06</div><h3><span class="en">Adaptation at the urban edge</span><span class="zh">城市边缘的生物适应</span></h3><p><span class="en">A review of inherited traits and short-term plastic responses.</span><span class="zh">关于遗传性状与短期可塑性反应的研究。</span></p><a href="greyhaven-research-papers.html#evolution"><span class="en">Read record →</span><span class="zh">阅读记录 →</span></a></article><article class="side-record"><div class="meta">2016 · GIVS-16-03</div><h3><span class="en">Borrowed seasons</span><span class="zh">借来的四季</span></h3><p><span class="en">A declined proposal imagines plant–animal support as a route to longer life.</span><span class="zh">一份未获通过的方案设想以动植物互相维系来延长生命。</span></p><a href="greyhaven-research-papers.html#longevity"><span class="en">Read record →</span><span class="zh">阅读记录 →</span></a></article><div class="home-note"><b><span class="en">CATALOGUE NOTE · 81-A</span><span class="zh">目录备注 · 81-A</span></b><span class="en">A 2021 transfer includes a field notebook from the walled garden at St. Alder’s. Several pages and one carton are unaccounted for.</span><span class="zh">2021 年移交材料中包含一册来自 St. Alder 教堂围墙花园的田野笔记。部分页面和一个纸箱目前下落不明。</span><p><a href="greyhaven-research-archive.html"><span class="en">Inspect the archive record →</span><span class="zh">查看档案记录 →</span></a></p></div></aside></div>
+  <footer class="home-footer"><span>GIVS · GREYHAVEN INSTITUTE FOR VITAL SYSTEMS</span><span><span class="en">ARCHIVE EDITION · RECORDS SUBJECT TO REVIEW</span><span class="zh">档案版 · 部分记录仍在复核</span></span></footer>
+</main>
+<script>
+let chinese=false;const langButton=document.getElementById('language');langButton.addEventListener('click',()=>{chinese=!chinese;document.body.classList.toggle('bilingual',chinese);document.documentElement.lang=chinese?'zh':'en';document.getElementById('q').placeholder=chinese?'例如：Northwood 土壤、脉络连续性、Alder 档案':'e.g. Northwood soil, vascular continuity, Alder archive'});
+const records=[{keys:['interface','tissue','root','vessel','组织','融合','接触面'],en:'Plant–animal tissue interfaces',zh:'动植物组织接触面',type:'GIVS-11-07 · Working paper / 工作稿',href:'greyhaven-research-papers.html#interfaces'},{keys:['longevity','lifespan','perennial','延寿','寿命','多年生'],en:'Borrowed seasons',zh:'借来的四季',type:'GIVS-16-03 · Proposal / 方案',href:'greyhaven-research-papers.html#longevity'},{keys:['shared organism','shared life','identity','共同生命','身份','共生'],en:'A shared organism?',zh:'一个共同的生命？',type:'GIVS-20-09 · Essay / 文章',href:'greyhaven-research-papers.html#shared-life'},{keys:['vascular','continuity','senescence','脉络','衰老','vale'],en:'Vascular continuity and senescence',zh:'脉络连续性与衰老',type:'GIVS-19-04 · Study / 研究正文',href:'greyhaven-research.html'},{keys:['soil','northwood','土壤','工业'],en:'Soil recovery across Northwood',zh:'Northwood 土壤恢复调查',type:'GIVS-24-11 · Paper / 论文',href:'greyhaven-research-papers.html#soil'},{keys:['evolution','adaptation','进化','适应'],en:'Adaptation at the urban edge',zh:'城市边缘的生物适应',type:'GIVS-18-06 · Paper / 论文',href:'greyhaven-research-papers.html#evolution'},{keys:['archive','alder','parish','教区','档案','教堂'],en:'Alder Parish collection',zh:'Alder 教区档案',type:'ACCESSION 81-A · Archive / 档案',href:'greyhaven-research-archive.html'}];
+document.getElementById('archiveSearch').addEventListener('submit',event=>{event.preventDefault();const q=document.getElementById('q').value.trim().toLowerCase();const panel=document.getElementById('searchResults');panel.replaceChildren();panel.classList.add('open');const found=q?records.filter(item=>item.keys.some(k=>k.toLowerCase().includes(q)||q.includes(k.toLowerCase()))):records;if(!found.length){const empty=document.createElement('p');empty.textContent=chinese?'没有找到匹配的本地档案。':'No matching local records found.';panel.append(empty);return}found.forEach(item=>{const a=document.createElement('a');a.href=item.href;a.textContent=chinese?item.zh:item.en;const small=document.createElement('small');small.textContent=item.type;a.append(small);panel.append(a)})});
+</script><script src="site-language.js"></script><script src="case-guide.js"></script>
+</body></html>

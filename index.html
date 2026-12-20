@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verdant Casefiles</title></head>
+<body>
+  <p><a id="entry" href="greyhaven-game-home.html">Open Verdant Casefiles · 打开游戏首页</a></p>
+  <script>
+    const target=new URL('greyhaven-game-home.html',location.href);
+    target.search=location.search;target.hash=location.hash;
+    document.getElementById('entry').href=target.href;
+    location.replace(target.href);
+  </script>
+</body></html>

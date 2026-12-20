@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verdant Casefiles · Greyhaven</title>
+  <link rel="stylesheet" href="greyhaven-game-home.css">
+<link rel="stylesheet" href="case-guide.css">
+<link rel="stylesheet" href="greyhaven-game-account-tip.css">
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="leaf" viewBox="0 0 32 32"><path d="M5 26C4 12 14 5 28 4c0 14-8 23-21 22M5 28C11 19 17 14 24 9"/></symbol>
+    <symbol id="book" viewBox="0 0 32 32"><path d="M16 8c-4-3-9-4-13-3v19c5-1 9 0 13 3 4-3 8-4 13-3V5c-4-1-9 0-13 3v19"/></symbol>
+    <symbol id="person" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M4 28c1-8 6-12 12-12s11 4 12 12"/></symbol>
+    <symbol id="map" viewBox="0 0 32 32"><path d="m3 7 8-3 10 4 8-3v20l-8 3-10-4-8 3zM11 4v20M21 8v20"/></symbol>
+    <symbol id="chat" viewBox="0 0 32 32"><path d="M5 5h22a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H15l-7 5v-5H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM8 12h16M8 17h11"/></symbol>
+    <symbol id="search" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9"/><path d="m20 20 9 9"/></symbol>
+    <symbol id="note" viewBox="0 0 32 32"><path d="M6 3h15l6 6v20H6zM21 3v7h6M11 15h11M11 20h11M11 25h7"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Verdant Casefiles">
+        <span class="brand-mark"><svg><use href="#leaf"/></svg></span>
+        <span><strong>verdant</strong><small>CASEFILES</small></span>
+      </a>
+      <nav aria-label="Game guide">
+        <a href="#guide"><span class="en">How to play</span><span class="zh">玩法</span></a>
+        <a href="#rules"><span class="en">Rules</span><span class="zh">规则</span></a>
+        <a href="#roles"><span class="en">Characters</span><span class="zh">角色</span></a>
+        <a href="#map"><span class="en">Case map</span><span class="zh">线索地图</span></a>
+      </nav>
+      <button id="lang" type="button">中文 / EN</button>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> GREYHAVEN · CASE 001</p>
+        <h1><span class="en">The Missing Friend</span><span class="zh">失踪的朋友</span></h1>
+        <p class="lead"><span class="en">Alex Morgan has been missing for a week. As Jamie, follow the traces your friend left across Greyhaven’s messages, forums and public records.</span><span class="zh">Alex Morgan 已经失踪一周。你将扮演 Jamie，从格雷黑文的私信、论坛和公开档案中寻找朋友留下的线索。</span></p>
+        <div class="actions">
+          <a class="primary launch" href="evergreen-home.html" target="_blank" rel="noopener" data-place="inbox"><span class="en">Start the case</span><span class="zh">开始调查</span> →</a>
+          <a class="secondary" href="#guide"><span class="en">Read the guide</span><span class="zh">阅读玩法</span></a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/greyhaven-fog.png" alt="Greyhaven stone bridge in the fog / 雾中的格雷黑文石桥">
+        <figcaption>FIG. 01 · GREYHAVEN</figcaption>
+      </figure>
+    </section>
+    <div class="case-strip">
+      <div><small><span class="en">Your role</span><span class="zh">你的角色</span></small><strong>Jamie</strong></div>
+      <div><small><span class="en">Case type</span><span class="zh">游戏类型</span></small><strong><span class="en">Digital mystery</span><span class="zh">数字悬疑</span></strong></div>
+      <div><small><span class="en">Play style</span><span class="zh">游玩方式</span></small><strong><span class="en">Solo · Browser</span><span class="zh">单人 · 浏览器</span></strong></div>
+    </div>
+    <aside id="resume" class="resume" hidden>
+      <div><small><span class="en">Last opened from this hub</span><span class="zh">上次从首页打开</span></small><strong id="resume-name"></strong></div>
+      <a id="resume-link" class="secondary" href="evergreen-home.html" target="_blank" rel="noopener"><span class="en">Continue</span><span class="zh">继续</span> →</a>
+    </aside>
+    <section id="guide" class="section">
+      <div class="section-title"><span class="section-icon"><svg><use href="#book"/></svg></span><div><p class="eyebrow">01 · PLAYER GUIDE</p><h2><span class="en">How to play</span><span class="zh">怎么玩</span></h2></div></div>
+      <div class="steps">
+        <article><span class="step-icon"><svg><use href="#chat"/></svg></span><small>01</small><h3><span class="en">Read the messages</span><span class="zh">阅读私信</span></h3><p><span class="en">Open Jamie’s Verdant inbox. Read the conversation with Alex and Lena. Click or press Space when prompted.</span><span class="zh">打开 Jamie 的 Verdant 收件箱，阅读与 Alex、Lena 的对话。出现提示时点击或按空格继续。</span></p></article>
+        <article><span class="step-icon"><svg><use href="#search"/></svg></span><small>02</small><h3><span class="en">Follow the traces</span><span class="zh">追踪线索</span></h3><p><span class="en">Search the local web, read posts and compare dates, names and places across the sites.</span><span class="zh">使用站内搜索，阅读帖子，对照各网站中的日期、姓名与地点。</span></p></article>
+        <article><span class="step-icon"><svg><use href="#note"/></svg></span><small>03</small><h3><span class="en">Test your theory</span><span class="zh">验证推理</span></h3><p><span class="en">Use Jamie’s notes to check your answers. Follow the resulting lead into the final investigation.</span><span class="zh">在 Jamie 的笔记中核对答案，沿推理得到的线索进入最终调查。</span></p></article>
+      </div>
+          <aside class="account-lead" aria-labelledby="account-lead-title">
+        <div><p class="eyebrow">ALEX · VERDANT ACCOUNT</p><h3 id="account-lead-title"><span class="en">Another place to look</span><span class="zh">还有一处值得查看</span></h3><p><span class="en">Alex’s public name is @alex.morgan, but his Verdant sign-in username is <strong>alex1014</strong>. Sign in to his account to see more clues. Search Gloogle for Alex Morgan’s birthday; the password is an eight-digit date with the year first.</span><span class="zh">Alex 公开显示的名字是 @alex.morgan，Verdant 登录用户名则是 <strong>alex1014</strong>。登录他的账号能看到更多线索。到 Gloogle 搜索 Alex Morgan 的生日；密码是年份在前的八位日期。</span></p></div>
+        <div class="account-lead-links"><a href="verdant-login-prototype.html?login=1"><span class="en">Verdant sign-in ↗</span><span class="zh">前往 Verdant 登录 ↗</span></a><a href="gloogle.html?q=Alex%20Morgan%20birthday"><span class="en">Search Gloogle ↗</span><span class="zh">到 Gloogle 搜索 ↗</span></a></div>
+      </aside>
+</section>
+    <section id="rules" class="section">
+      <div class="section-title"><span class="section-icon"><svg><use href="#note"/></svg></span><div><p class="eyebrow">02 · FIELD RULES</p><h2><span class="en">Game rules</span><span class="zh">游戏规则</span></h2></div></div>
+      <div class="rules">
+        <details open><summary><span class="en">Stay within the story</span><span class="zh">在故事内调查</span></summary><p><span class="en">The websites, accounts and messages are fictional. Use the provided pages and search tool. You never need real passwords or contact with real people.</span><span class="zh">网站、账号和私信均为虚构。使用提供的页面和搜索工具即可，无需真实密码，也无需联系现实中的任何人。</span></p></details>
+        <details><summary><span class="en">Compare evidence</span><span class="zh">对照证据</span></summary><p><span class="en">Check dates, usernames and locations. A comment or a familiar phrase can suggest a link; compare it with another record before drawing a conclusion.</span><span class="zh">留意日期、网名和地点。评论或熟悉的措辞可以提示关联，结合另一份记录再作判断。</span></p></details>
+        <details><summary><span class="en">Take notes and revisit</span><span class="zh">记录并回看</span></summary><p><span class="en">You can return to earlier pages at any time. The investigation records inspected items locally. Other pages may restart their message sequence when reopened.</span><span class="zh">随时可以返回旧页面。现场调查会在本地记录已查看物品，部分私信页面重新打开后可能从头播放。</span></p></details>
+        <details><summary><span class="en">Use hints when needed</span><span class="zh">按需查看提示</span></summary><p><span class="en">Jamie’s notes include optional hints and answer feedback. You can retry the questions as often as you like.</span><span class="zh">Jamie 的笔记提供可选提示与答案反馈。推理题可以反复作答。</span></p></details>
+      </div>
+    </section>
+    <section id="roles" class="section">
+      <div class="section-title"><span class="section-icon"><svg><use href="#person"/></svg></span><div><p class="eyebrow">03 · CAST</p><h2><span class="en">Roleplay as Jamie</span><span class="zh">角色扮演</span></h2></div></div>
+      <p class="section-intro"><span class="en">Read from Jamie’s perspective. You know Alex as a friend and can decide how to interpret the records you find.</span><span class="zh">从 Jamie 的视角阅读。Alex 是你的朋友，你可以自行判断找到的记录意味着什么。</span></p>
+      <div class="cast">
+        <article><div class="initial">J</div><div><h3>Jamie <span class="badge"><span class="en">You</span><span class="zh">玩家</span></span></h3><p><span class="en">Alex’s friend. You have access to your own messages and notes.</span><span class="zh">Alex 的朋友。你可以查看自己的私信与笔记。</span></p></div></article>
+        <article><div class="initial">A</div><div><h3>Alex Morgan</h3><p><span class="en">A student and close friend whose recent online activity has changed.</span><span class="zh">学生，也是你的好友。最近他的网络动态有些变化。</span></p><small class="handle-clue"><span class="en">Verdant public name · @alex.morgan · sign-in username · alex1014</span><span class="zh">Verdant 公开昵称 · @alex.morgan · 登录用户名 · alex1014</span></small></div></article>
+        <article><div class="initial">L</div><div><h3>Lena</h3><p><span class="en">A mutual friend who shares what she knows and helps compare information.</span><span class="zh">共同好友，会分享她知道的事，与你核对信息。</span></p></div></article>
+        <article><div class="initial">W</div><div><h3>Wren</h3><p><span class="en">A name appearing in online discussions. What it means is yours to investigate.</span><span class="zh">出现在网络讨论中的名字。它与故事有什么关系，留待你调查。</span></p></div></article>
+      </div>
+      <div class="role-prompt">
+        <p class="eyebrow">JAMIE · ROLEPLAY</p>
+        <h3><span class="en">Try thinking as Jamie</span><span class="zh">试着从 Jamie 的角度思考</span></h3>
+        <p><span class="en">A friend asks, “Have you heard from Alex?” What can you honestly say at this point?</span><span class="zh">朋友问：“你收到 Alex 的消息了吗？”此刻你能确定地说些什么？</span></p>
+        <details><summary><span class="en">Reveal a sample response</span><span class="zh">查看示例回应</span></summary><p><span class="en">“I haven’t heard from him lately. I’ll check our messages and ask what Lena knows.” Keep track of what Jamie knows at each stage.</span><span class="zh">“最近没收到他的消息。我再看看我们的私信，也问问 Lena 知道什么。”留意 Jamie 在每个阶段已经知道的事。</span></p></details>
+      </div>
+    </section>
+    <section id="map" class="section">
+      <div class="section-title"><span class="section-icon"><svg><use href="#map"/></svg></span><div><p class="eyebrow">04 · CASE MAP</p><h2><span class="en">Explore the case</span><span class="zh">线索地图</span></h2></div></div>
+      <p class="section-intro"><span class="en">For a first playthrough, start with the inbox and follow links as you discover them. These shortcuts are available whenever you need to revisit a site.</span><span class="zh">首次游玩建议从收件箱开始，沿发现的链接探索。需要回看时可使用以下入口。</span></p>
+      <div class="map-grid">
+        <a class="map-link" href="evergreen-home.html" target="_blank" rel="noopener" data-place="inbox"><b>01</b><span><strong>Verdant</strong><small><span class="en">Jamie’s inbox</span><span class="zh">Jamie 的私信</span></small></span><i>↗</i></a>
+        <a class="map-link" href="greyhaven-startpage.html" target="_blank" rel="noopener" data-place="news"><b>02</b><span><strong>Greyhaven Gazette</strong><small><span class="en">Local news</span><span class="zh">社区新闻</span></small></span><i>↗</i></a>
+        <a class="map-link" href="growup.html" target="_blank" rel="noopener" data-place="forum"><b>03</b><span><strong>GrowUp</strong><small><span class="en">Community forum</span><span class="zh">社区论坛</span></small></span><i>↗</i></a>
+        <a class="map-link" href="greyhaven-research-home.html" target="_blank" rel="noopener" data-place="research"><b>04</b><span><strong><span class="en">Institute archive</span><span class="zh">研究所档案</span></strong><small><span class="en">Research publications</span><span class="zh">学术出版物</span></small></span><i>↗</i></a>
+        <details class="map-extra" id="church-shortcut"><summary><span class="en">Other websites</span><span class="zh">其他网站</span></summary><a class="map-link" href="st-alder.html" target="_blank" rel="noopener" data-place="church"><b>05</b><span><strong id="church-map-name"><span class="en">Local organisation</span><span class="zh">本地机构</span></strong><small><span class="en">Open website</span><span class="zh">打开网站</span></small></span><i>↗</i></a></details>
+        <a class="map-link" href="jamie-notes.html" target="_blank" rel="noopener" data-place="notes"><b>06</b><span><strong><span class="en">Jamie’s notes</span><span class="zh">Jamie 的笔记</span></strong><small><span class="en">Inference check</span><span class="zh">推理验证</span></small></span><i>↗</i></a>
+      </div>
+    </section>
+    <footer><span>VERDANT · CASEFILES</span><span><span class="en">Fictional interactive mystery</span><span class="zh">虚构互动悬疑故事</span></span><a href="#home"><span class="en">Back to top ↑</span><span class="zh">返回顶部 ↑</span></a></footer>
+  </main>
+  <script>document.getElementById('lang').onclick=()=>{const z=document.body.classList.toggle('bilingual');document.documentElement.lang=z?'zh':'en'};</script>
+  <script src="greyhaven-game-home.js"></script><script src="site-language.js"></script>
+<script src="case-guide.js"></script>
+</body>
+</html>

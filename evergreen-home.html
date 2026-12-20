@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamie · Verdant Messages</title>
+<link rel="stylesheet" href="jamie-inbox.css">
+<link rel="stylesheet" href="case-guide.css">
+</head>
+<body>
+<header class="mast"><a class="wordmark" href="evergreen-home.html">verdant</a><div class="account"><span class="avatar jamie">J</span><span>Jamie</span><button id="sound-toggle" type="button" aria-pressed="true"><span class="en">Sound on</span><span class="zh">提示音开</span></button><button id="lang" type="button">中文 / EN</button></div></header>
+<main class="shell">
+<div class="heading"><div><p class="eyebrow"><span class="en">Your account</span><span class="zh">你的账号</span></p><h1><span class="en">Messages</span><span class="zh">私信</span></h1></div><a class="search-link" href="gloogle.html"><span class="en">Open Gloogle ↗</span><span class="zh">打开 Gloogle ↗</span></a></div>
+<div class="inbox">
+<aside class="contacts"><div class="filter"><label for="filter"><span class="en">Search conversations</span><span class="zh">搜索对话</span></label><input id="filter" type="search" placeholder="Jamie, Alex, Lena…"></div><div id="contacts"></div><p id="empty" hidden><span class="en">No conversations found.</span><span class="zh">没有找到对话。</span></p></aside>
+<section class="conversation" aria-label="Conversation"><header class="thread-head"><span class="avatar" id="thread-avatar"></span><div><strong id="thread-name"></strong><small id="thread-sub"></small></div></header><div class="thread" id="thread" aria-live="polite"></div><div class="thread-foot"><span class="en">Message history · Jamie’s Verdant account</span><span class="zh">消息记录 · Jamie 的 Verdant 账号</span></div></section>
+</div>
+<footer><span>VERDANT · JAMIE</span><a href="gloogle.html"><span class="en">Search the web →</span><span class="zh">搜索网页 →</span></a></footer>
+<section class="personal-notes"><p><a href="jamie-notes.html"><span class="en">Jamie’s private notes →</span><span class="zh">Jamie 的私人笔记 →</span></a></p></section></main>
+<script src="jamie-alex-thread.js"></script><script src="jamie-inbox.js"></script>
+<script>let zh=false;document.getElementById('lang').onclick=()=>{zh=!zh;document.body.classList.toggle('bilingual',zh);document.documentElement.lang=zh?'zh':'en'};</script>
+<script src="site-language.js"></script>
+<script src="case-guide.js"></script>
+</body></html>

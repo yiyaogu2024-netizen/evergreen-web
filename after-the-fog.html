@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>After the Fog · Greyhaven</title>
+  <link rel="stylesheet" href="after-the-fog.css">
+<link rel="stylesheet" href="case-guide.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="evergreen-home.html">verdant</a>
+    <div class="top-actions"><button id="sound-toggle" type="button" aria-pressed="true"><span class="en">Sound on</span><span class="zh">提示音开</span></button><button id="lang" type="button">中文 / EN</button></div>
+  </header>
+  <main>
+    <section class="cover" id="cover">
+      <div class="cover-text">
+        <p class="eyebrow">GREYHAVEN · CASE 001</p>
+        <h1><span class="en">After the Fog</span><span class="zh">雾散之后</span></h1>
+        <p><span class="en">The note at St. Alder’s was signed A. Jamie has recorded its location. The search for Alex continues.</span><span class="zh">St. Alder 的纸条署名为 A。Jamie 已记下纸条的位置。寻找 Alex 的行动仍在继续。</span></p>
+        <button id="start" class="primary" type="button"><span class="en">Continue · Three days later</span><span class="zh">继续 · 三天后</span> →</button>
+      </div>
+    </section>
+    <section id="story" class="story" hidden>
+      <div class="inbox">
+        <aside class="contacts" aria-label="Conversations">
+          <div class="contacts-title"><span class="eyebrow"><span class="en">MESSAGES</span><span class="zh">私信</span></span><strong><span class="en">Chats</span><span class="zh">聊天</span></strong></div>
+          <button class="contact active" id="contact-lena" type="button" data-contact="lena" aria-pressed="true">
+            <span class="avatar lena">L</span><span class="contact-text"><strong>Lena</strong><small id="preview-lena"><span class="en">Three days later</span><span class="zh">三天后</span></small></span><span class="unread" id="badge-lena" hidden>1</span>
+          </button>
+          <button class="contact" id="contact-alex" type="button" data-contact="alex" aria-pressed="false">
+            <span class="avatar alex">A</span><span class="contact-text"><strong>Alex Morgan</strong><small id="preview-alex"><span class="en">No new messages</span><span class="zh">暂无新消息</span></small></span><span class="unread" id="badge-alex" hidden>1</span>
+          </button>
+          <div class="contacts-note"><span class="en">Private conversations · Verdant</span><span class="zh">私人对话 · Verdant</span></div>
+        </aside>
+        <div class="conversation">
+          <div class="thread-head"><div class="avatar lena" id="avatar">L</div><div><strong id="contact">Lena</strong><small><span class="en">Verdant private messages</span><span class="zh">Verdant 私信</span></small></div><span class="online-dot" aria-hidden="true"></span></div>
+          <div class="thread-scroll" id="thread-scroll"><div class="day" id="day"></div><div id="messages" class="thread" aria-live="polite"></div><div id="choices" class="choices"></div></div>
+          <div class="controls"><button id="next" class="primary" type="button"><span class="en">Next message</span><span class="zh">下一条消息</span> →</button><small><span class="en">Click or press Space</span><span class="zh">点击或按空格键</span></small></div>
+          <div class="thread-foot"><span class="en">Message record · Jamie’s Verdant account</span><span class="zh">消息记录 · Jamie 的 Verdant 账号</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="epilogue" class="epilogue" hidden>
+      <p class="eyebrow"><span class="en">Verdant · Public post</span><span class="zh">Verdant · 公开动态</span></p>
+      <article class="post">
+        <div class="story-head"><div class="avatar">A</div><div><strong>Alex Morgan</strong><div class="eyebrow">alex.morgan</div></div></div>
+        <p><span class="en">Home again. The cutting on the windowsill has finally rooted. I thought I had lost it.</span><span class="zh">回家了。窗台上的插苗终于生根了。我还以为它活不成了。</span></p>
+        <p><span class="en">At St. Alder’s they say we borrow life from the land, and in time return it. I keep thinking about that.</span><span class="zh">在 St. Alder，他们说，我们从土地借来生命，终有一天也会归还。我一直在想这句话。</span></p>
+        <div class="comment"><strong>Wren</strong><p><span class="en">I’m glad you’re home. Keep looking after that little plant.</span><span class="zh">很高兴你回家了。继续照顾好那株小苗。</span></p></div>
+        <small><span class="en">Liked by Alex Morgan</span><span class="zh">Alex Morgan 已赞</span></small>
+      </article>
+      <p class="reflection"><span class="en">Jamie remembers the margin of the parish sermon: “We borrow life from the land, and in time return it.” Alex had never spoken that way before.</span><span class="zh">Jamie 想起教区讲道笔记的页边批注：“我们从土地借来生命，终有一天也会归还。”Alex 以前从没这样说过。</span></p>
+      <p><a href="st-alder-documents.html#sermon"><span class="en">Read the sermon notes →</span><span class="zh">阅读讲道笔记 →</span></a></p>
+      <div class="ending"><p class="eyebrow">CASE 001 · END</p><h2><span class="en">After the Fog</span><span class="zh">雾散之后</span></h2>
+      <p><span class="en">Alex came home. He remembered the way back. Some of the words he used were new.</span><span class="zh">Alex 回来了。他记得回家的路。有些话，他却是第一次对我说。</span></p></div>
+      <div class="end-links"><a href="jamie-notes.html"><span class="en">Jamie’s notes</span><span class="zh">Jamie 的笔记</span></a><a href="final-investigation.html"><span class="en">Return to St. Alder’s</span><span class="zh">返回教堂调查</span></a><button id="replay" type="button"><span class="en">Replay ending</span><span class="zh">重播结局</span></button></div>
+    </section>
+  </main>
+  <script>document.getElementById('lang').onclick=()=>{const z=document.body.classList.toggle('bilingual');document.documentElement.lang=z?'zh':'en'};</script>
+  <script src="after-the-fog.js"></script><script src="site-language.js"></script>
+<script src="case-guide.js"></script>
+</body></html>

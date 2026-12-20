@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" role="img" aria-labelledby="title desc">
+  <title id="title">Hand-drawn comparison of plant xylem and microvasculature</title>
+  <desc id="desc">Pencil-like field sketch comparing branching plant tissue and a simplified vessel network, with handwritten annotations.</desc>
+  <defs>
+    <filter id="paperNoise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <filter id="pencilWobble" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency=".014" numOctaves="2" seed="21" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="paperLines" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M0 37.5H38" stroke="#a59b85" stroke-opacity=".035" stroke-width="1"/>
+      <circle cx="5" cy="8" r=".8" fill="#a59b85" fill-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1400" height="600" fill="#eeece4"/>
+  <rect x="18" y="18" width="1364" height="564" rx="2" fill="#faf8f1" stroke="#8d8573" stroke-width="2"/>
+  <rect x="18" y="18" width="1364" height="564" fill="url(#paperLines)" filter="url(#paperNoise)"/>
+  <path d="M58 78 H1340 M58 510 H1340" stroke="#b8b09f" stroke-opacity=".55" stroke-width="1"/>
+  <text x="72" y="58" fill="#6f6653" font-family="Consolas,monospace" font-size="15" letter-spacing="3">PLATE 01 · COMPARATIVE FIELD SKETCH</text>
+  <g fill="none" stroke="#55564f" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencilWobble)">
+    <!-- Plant axis with deliberately irregular, overlapping pencil lines -->
+    <g stroke-width="5" opacity=".92">
+      <path d="M324 480 C329 411 314 353 322 287 C330 223 318 168 326 111"/>
+      <path d="M331 478 C334 412 322 355 329 290 C336 224 326 170 331 112" stroke-width="2" opacity=".6"/>
+      <path d="M322 355 C278 330 250 293 225 246 C206 211 177 194 145 190"/>
+      <path d="M326 301 C371 273 396 236 416 194 C433 159 464 145 495 147"/>
+      <path d="M323 407 C373 387 408 355 432 321 C453 292 478 283 505 285"/>
+      <path d="M324 224 C290 197 274 163 273 124 C272 105 263 91 247 79"/>
+      <path d="M224 246 C194 241 169 222 145 190 M416 194 C445 205 471 195 495 147 M432 321 C463 337 493 328 519 304" stroke-width="2.4"/>
+    </g>
+    <!-- Leaf outlines, drawn loosely rather than as clean icons -->
+    <g stroke-width="2.2" opacity=".85">
+      <path d="M145 190 C119 163 121 133 149 119 C176 140 177 168 145 190 Z M147 188 C144 163 146 141 149 120"/>
+      <path d="M495 147 C508 112 534 101 558 119 C553 150 529 164 495 147 Z M497 147 C520 136 540 127 557 120"/>
+      <path d="M247 79 C216 64 211 38 233 23 C261 35 268 56 247 79 Z M247 78 C242 57 238 40 233 24"/>
+      <path d="M505 285 C528 254 557 251 575 273 C562 301 538 309 505 285 Z M507 285 C531 281 553 277 574 274"/>
+    </g>
+    <!-- Simplified vessel network: asymmetry and doubled strokes suggest a field annotation -->
+    <g stroke-width="3.8" opacity=".92">
+      <path d="M1015 128 C1060 156 1077 192 1044 225 C1004 265 1018 301 1064 324 C1101 342 1109 377 1087 412 C1067 441 1089 465 1134 479"/>
+      <path d="M1019 132 C1065 159 1082 192 1049 229 C1012 266 1024 300 1068 320 C1104 340 1113 376 1092 409 C1073 440 1095 462 1137 476" stroke-width="1.7" opacity=".55"/>
+      <path d="M1045 226 C1004 215 972 190 958 159 C945 132 923 117 892 111"/>
+      <path d="M1044 226 C1084 218 1116 195 1137 164 C1155 137 1184 129 1219 141"/>
+      <path d="M1065 324 C1108 311 1145 317 1176 342 C1207 366 1233 365 1268 348"/>
+      <path d="M1088 410 C1048 400 1014 406 981 430 C955 450 924 451 894 437"/>
+      <path d="M1135 478 C1174 454 1209 451 1243 470 C1270 485 1293 485 1315 474"/>
+    </g>
+    <g stroke-width="2" opacity=".72">
+      <path d="M957 159 C934 168 914 163 897 147 M958 159 C948 138 953 118 969 100"/>
+      <path d="M1137 164 C1131 138 1141 117 1163 104 M1176 342 C1186 319 1204 305 1228 300"/>
+      <path d="M981 430 C976 456 958 473 931 482 M1243 470 C1251 447 1269 432 1294 427"/>
+    </g>
+  </g>
+  <g fill="#4d4a3f" font-family="'Segoe Script','Bradley Hand',cursive" font-style="italic">
+    <text x="104" y="108" font-size="26" transform="rotate(-4 104 108)">vein / xylem?</text>
+    <text x="373" y="101" font-size="22" transform="rotate(3 373 101)">branch points</text>
+    <text x="637" y="234" font-size="30" transform="rotate(-3 637 234)">similar shape</text>
+    <text x="678" y="276" font-size="27" transform="rotate(-2 678 276)">≠ shared function</text>
+    <text x="755" y="340" font-size="21" transform="rotate(2 755 340)">do not infer transfer</text>
+    <text x="1040" y="100" font-size="22" transform="rotate(4 1040 100)">capillary map</text>
+    <text x="111" y="548" font-size="21" transform="rotate(-2 111 548)">drawn from preserved plates · not to scale</text>
+  </g>
+  <g fill="none" stroke="#807660" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8">
+    <path d="M703 186 C706 166 708 151 703 135"/><path d="M701 137 l-7 10 M703 137 l8 9"/>
+    <path d="M775 355 C811 382 833 401 859 428"/><path d="M857 421 l3 10 M857 431 l10 -2"/>
+  </g>
+  <g fill="#666051" font-family="Consolas,monospace" font-size="14" letter-spacing="2">
+    <text x="172" y="493">PLANT · XYLEM</text>
+    <text x="1030" y="493">MAMMAL · VESSEL NETWORK</text>
+  </g>
+  <path d="M73 84v15m0-15h15M1328 84v15m0-15h-15M73 515v-15m0 15h15M1328 515v-15m0 15h-15" fill="none" stroke="#a79b82" stroke-width="2"/>
+</svg>
